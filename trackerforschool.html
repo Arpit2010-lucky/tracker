@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>45-Day Class 11 CBSE Tracker — CS, English & PE</title>
+    <!-- Tailwind CSS -->
+    <script src="standalone.js"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbars and smooth transitions */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.6);
+        }
+        .checkbox-pop:checked {
+            animation: pop 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes pop {
+            0% { transform: scale(0.85); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+    </style>
+    <link rel="manifest" href="manifest.json">
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold shadow-sm">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                        45-Day CBSE Class 11 Sprint
+                    </h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                        2.5 Hrs/Day JEE-Balanced Plan • CS (1.5h) + Eng/PE (1h)
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- High-Yield Rules Button -->
+                <button id="openRulesBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60 dark:hover:bg-amber-900/50 transition">
+                    <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    <span>High-Yield Exam Rules</span>
+                </button>
+
+                <!-- Dark/Light Theme Toggle -->
+                <button id="themeToggleBtn" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">
+                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+
+                <!-- Reset Progress Button -->
+                <button id="openResetModalBtn" title="Reset All Progress" class="p-2.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-rose-50 hover:text-rose-600 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-rose-950/50 dark:hover:text-rose-400 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- 1. Overall Progress Dashboard -->
+        <section aria-label="Progress Overview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <!-- Overall Completion Card -->
+            <div class="sm:col-span-2 lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Overall Syllabus Mastery</span>
+                        <div class="mt-1 flex items-baseline gap-3">
+                            <span id="overallPctText" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">0%</span>
+                            <span id="tasksCountText" class="text-xs font-medium text-slate-500 dark:text-slate-400">0 / 96 tasks done</span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 text-xs font-semibold">
+                            <span id="daysCompletedText">0</span> / 45 Days Done
+                        </div>
+                        <p id="daysRemainingText" class="text-xs text-slate-500 dark:text-slate-400 mt-1">45 days remaining</p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div id="overallBar" class="h-full bg-gradient-to-r from-indigo-600 to-violet-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <div class="mt-2 flex justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                        <span>Target: 112.5 Total Study Hrs</span>
+                        <span id="hoursLoggedText">0.0 hrs logged</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Computer Science Card -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 dark:text-blue-400">
+                        <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                        Computer Science
+                    </span>
+                    <span id="csPctText" class="text-lg font-extrabold text-slate-900 dark:text-white">0%</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">67.5 Hrs • 1.5h Daily (3:30–5:00 PM)</p>
+                <div class="mt-3">
+                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div id="csBar" class="h-full bg-blue-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <p id="csTasksText" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">0 / 45 sessions</p>
+                </div>
+            </div>
+
+            <!-- English Card -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        English Core
+                    </span>
+                    <span id="engPctText" class="text-lg font-extrabold text-slate-900 dark:text-white">0%</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">23 Hrs • 1h Odd Days (8:30–9:30 PM)</p>
+                <div class="mt-3">
+                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div id="engBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <p id="engTasksText" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">0 / 23 sessions</p>
+                </div>
+            </div>
+
+            <!-- Physical Education Card -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                        Physical Education
+                    </span>
+                    <span id="pePctText" class="text-lg font-extrabold text-slate-900 dark:text-white">0%</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">22 Hrs • 1h Even Days (8:30–9:30 PM)</p>
+                <div class="mt-3">
+                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div id="peBar" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <p id="peTasksText" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">0 / 22 sessions</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Filter & Search Control Bar -->
+        <section aria-label="Filters" class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <!-- Subject Filters -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1">Subject:</span>
+                    <button data-filter-subject="ALL" class="subject-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">All Subjects</button>
+                    <button data-filter-subject="CS" class="subject-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">CS Only</button>
+                    <button data-filter-subject="ENG" class="subject-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">English Days (Odd)</button>
+                    <button data-filter-subject="PE" class="subject-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">PE Days (Even)</button>
+                    <button data-filter-subject="SUNDAY" class="subject-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">Sunday Mocks</button>
+                </div>
+
+                <!-- Phase & Status Selectors + Search -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <select id="phaseFilter" aria-label="Filter by Phase" class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="ALL">All Phases (Days 1–45)</option>
+                        <option value="PHASE1">Phase 1: Foundation (Days 1–16)</option>
+                        <option value="PHASE2">Phase 2: Core Mastery (Days 17–34)</option>
+                        <option value="PHASE3">Phase 3: Papers &amp; Revision (Days 35–45)</option>
+                    </select>
+
+                    <select id="statusFilter" aria-label="Filter by Status" class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="ALL">All Statuses</option>
+                        <option value="PENDING">Pending Days</option>
+                        <option value="COMPLETED">Completed Days</option>
+                    </select>
+
+                    <div class="relative flex-1 sm:flex-initial min-w-[190px]">
+                        <input id="searchInput" type="text" placeholder="Search topic (e.g., Loops, Yoga)..." class="w-full pl-8 pr-3 py-2 rounded-xl text-xs bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Filter Summary & Quick Jump -->
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <span id="showingCountText">Showing all 45 days</span>
+                <button id="jumpNextPendingBtn" class="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                    <span>Jump to Next Pending Day</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. Day 1 to Day 45 Planner Cards Grid -->
+        <section id="daysContainer" aria-label="45-Day Study Schedule" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            <!-- Populated dynamically via JS -->
+        </section>
+
+        <!-- Empty State when filters match nothing -->
+        <div id="emptyState" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-10 border border-slate-200 dark:border-slate-800 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 mx-auto flex items-center justify-center text-slate-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">No days match your current filters</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">Try clearing your search term or switching back to "All Subjects" and "All Phases".</p>
+            <button id="clearFiltersBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">Reset Filters</button>
+        </div>
+
+    </main>
+
+    <!-- High-Yield Exam Rules Modal -->
+    <div id="rulesModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900/50">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </span>
+                    <div>
+                        <h2 class="text-base font-extrabold text-slate-900 dark:text-white">High-Yield Class 11 Exam Rules</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Scoring 90%+ in school finals without cutting JEE hours</p>
+                    </div>
+                </div>
+                <button id="closeRulesBtn" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-5 text-sm">
+                <!-- CS Rule -->
+                <div class="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/50 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-blue-800 dark:text-blue-300">1. Computer Science (65–70% Python Programming)</h3>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300">1.5 Hrs Daily</span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <li><strong>Variable Trace Tables:</strong> Always draw a rough variable trace table on paper for output-prediction questions, especially nested loops and <code class="px-1 py-0.5 rounded bg-blue-100 dark:bg-blue-900/60">random.randrange()</code> questions.</li>
+                        <li><strong>Hands-On Execution:</strong> Never just read code—type and run every snippet on your laptop to build syntax and indentation muscle memory.</li>
+                        <li><strong>High-Frequency Methods:</strong> Master string slicing and list/dictionary built-ins (<code class="px-1 py-0.5 rounded bg-blue-100 dark:bg-blue-900/60">append, extend, pop, keys, values, items</code>).</li>
+                    </ul>
+                </div>
+
+                <!-- English Rule -->
+                <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/50 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-emerald-800 dark:text-emerald-300">2. English Core (Reading 26m • Writing/Grammar 23m • Lit 31m)</h3>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300">1 Hr Odd Days</span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <li><strong>The 2-Line Literature Opener:</strong> In every literature answer, state the <strong>chapter/poem name, author/poet name, and 2–3 NCERT keywords</strong> in your first two lines, and underline key phrases.</li>
+                        <li><strong>Box &amp; Template Precision:</strong> Memorize exact box layouts and opening/closing lines for Classified Ads, Posters, Speech, and Debate.</li>
+                        <li><strong>Note-Making Format:</strong> Strictly include a Title, indented decimal numbering (1.1, 1.2), minimum 4 abbreviations with a Key Box, and a 50-word Summary.</li>
+                    </ul>
+                </div>
+
+                <!-- PE Rule -->
+                <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-amber-800 dark:text-amber-300">3. Physical Education (Terminology &amp; Structure)</h3>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300">1 Hr Even Days</span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <li><strong>The 5-Mark Answer Formula:</strong> Start with a 2-line definition, draw a quick branching flowchart of your subheadings, and write numbered bullet points with <strong>bold subheadings</strong>.</li>
+                        <li><strong>Yoga Asanas Triad:</strong> For every prescribed asana, memorize 3 crisp points each for <em>Procedure, Benefits, and Contraindications</em>.</li>
+                        <li><strong>Formulas &amp; Tests:</strong> Keep BMI, Waist-Hip Ratio (WHR), SAI Khelo India tests, and Newton's Laws applied to sports at your fingertips.</li>
+                    </ul>
+                </div>
+
+                <!-- Sunday Rule -->
+                <div class="p-4 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200/80 dark:border-purple-800/50 space-y-1.5">
+                    <h3 class="font-bold text-purple-800 dark:text-purple-300">4. Sunday Evening Mock Checkpoint (5:00 PM – 6:30 PM)</h3>
+                    <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                        Every Sunday (Days 7, 14, 21, 28, 35, 42), after your morning JEE Mock Test, rotate through <strong>CS → English → PE</strong> and solve a timed school paper/section to build subjective writing speed.
+                    </p>
+                </div>
+            </div>
+
+            <div class="px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 flex justify-end">
+                <button id="closeRulesFooterBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">Got It, Back to Tracker</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Confirmation Modal (No browser confirm() used) -->
+    <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+            <div class="flex items-center gap-3 text-rose-600 dark:text-rose-400">
+                <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/70 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Reset All 45-Day Progress?</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">This will clear all checked tasks from browser storage.</p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2.5 pt-2">
+                <button id="cancelResetBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">Cancel</button>
+                <button id="confirmResetBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 transition">Yes, Reset Everything</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subtle Save Toast -->
+    <div id="saveToast" class="fixed bottom-4 right-4 z-40 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium shadow-lg border border-slate-700 opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>Progress saved automatically</span>
+    </div>
+
+    <script>
+        // Complete 45-Day Structured Curriculum Data aligned with the Planner
+        const syllabusData = [
+            // --- PHASE 1: DAYS 1 TO 16 ---
+            {
+                day: 1, phase: "PHASE1", phaseLabel: "Phase 1: Foundation",
+                cs: { topic: "Computer Systems Organization", detail: "CPU components, memory hierarchy (RAM/ROM/Cache), I/O devices & OS basics (45m notes + 45m Qs)" },
+                alt: { subject: "ENG", topic: "Hornbill: The Portrait of a Lady", detail: "Read NCERT text, underline character traits of Grandmother & review 4 long Qs" }
+            },
+            {
+                day: 2, phase: "PHASE1", phaseLabel: "Phase 1: Foundation",
+                cs: { topic: "Number Systems: Conversions", detail: "Decimal, Binary, Octal & Hexadecimal inter-conversions + practice 20 conversion problems" },
+                alt: { subject: "PE", topic: "Unit 1: Changing Trends & Career in PE (Part 1)", detail: "Meaning, definition, aim & objectives of PE + Khelo India & Fit India programmes" }
+            },
+            {
+                day: 3, phase: "PHASE1", phaseLabel: "Phase 1: Foundation",
+                cs: { topic: "Encoding Schemes & Binary Addition", detail: "ASCII, ISCII, Unicode (UTF-8/32) + binary addition & representation exercises" },
+                alt: { subject: "ENG", topic: "Hornbill Poems: A Photograph & The Laburnum Top", detail: "Read both poems, annotate imagery/themes & practice extract-based questions" }
+            },
+            {
+                day: 4, phase: "PHASE1", phaseLabel: "Phase 1: Foundation",
+                cs: { topic: "Boolean Logic: Gates & Truth Tables", detail: "NOT, AND, OR, NAND, NOR, XOR gates, truth tables & logic circuit diagrams" },
+                alt: { subject: "PE", topic: "Unit 1 (Part 2) & Unit 2: Olympism (Start)", detail: "Career options in PE; Ancient & Modern Olympics, Olympic symbols, motto & values" }
+            },
+            {
+                day: 5, phase: "PHASE1", phaseLabel: "Phase 1: Foundation",
+                cs: { topic: "Boolean Laws & De Morgan's Theorems", detail: "Identity, distributive, associative laws + proving De Morgan's laws via truth tables" },
+                alt: { subject: "ENG", topic: "Hornbill: We're Not Afraid to Die...", detail: "Read chapter, trace timeline of the voyage & note courage/teamwork keywords" }
+            },
+            {
+                day: 6, phase: "PHASE1", phaseLabel: "Phase 1: Foundation",
+                cs: { topic: "Problem Solving & Flowcharts", detail: "Algorithms, pseudocode, flowchart symbols & dry-running logic problems" },
+                alt: { subject: "PE", topic: "Unit 2: Olympism & Olympic Movement", detail: "IOC, IOA structure, functions & Olympic educational values (5-mark headings)" }
+            },
+            {
+                day: 7, phase: "PHASE1", phaseLabel: "Phase 1: Foundation",
+                sunday: { subject: "CS", title: "Sunday Checkpoint #1: CS Paper Practice", detail: "5:00–6:30 PM: Solve 35-mark Unit 1 (Computer Systems & Boolean Logic) timed test" },
+                cs: { topic: "Boolean & Number System Mixed Drill", detail: "Solve 25 past-school questions on logic circuits & base conversions" },
+                alt: { subject: "ENG", topic: "Hornbill: Discovering Tut: The Saga Continues", detail: "Read NCERT chapter, note CT scan findings & historical timeline points" }
+            },
+            {
+                day: 8, phase: "PHASE1", phaseLabel: "Phase 1: Foundation",
+                cs: { topic: "Unit 1 Consolidation & Error Review", detail: "Revise Boolean laws & review mistakes from Sunday's Unit 1 test" },
+                alt: { subject: "PE", topic: "Unit 3: Yoga (Meaning & Elements)", detail: "Importance of Yoga, Ashtanga Yoga (8 limbs) & Yogic Kriyas (Shatkarma)" }
+            },
+            {
+                day: 9, phase: "PHASE1", phaseLabel: "Phase 1: Foundation",
+                cs: { topic: "Python Basics: Tokens & Data Types", detail: "Keywords, identifiers, literals, mutable vs immutable types, int/float/bool/None" },
+                alt: { subject: "ENG", topic: "Hornbill Poems: The Voice of the Rain & Childhood", detail: "Analyze cyclic metaphor of rain & Markus Natten's stages of growing up" }
+            },
+            {
+                day: 10, phase: "PHASE1", phaseLabel: "Phase 1: Foundation",
+                cs: { topic: "Operators, Expressions & Type Casting", detail: "Arithmetic, relational, logical, identity (`is`), membership (`in`) & operator precedence" },
+                alt: { subject: "PE", topic: "Unit 3: Yoga Asanas & Pranayama", detail: "Procedure, benefits & contraindications of 4 key Asanas + Pranayama & meditation" }
+            },
+            {
+                day: 11, phase: "PHASE1", phaseLabel: "Phase 1: Foundation",
+                cs: { topic: "Input/Output & Errors in Python", detail: "`input()`, `print(sep, end)`, syntax vs runtime vs logical errors; code simple calculators" },
+                alt: { subject: "ENG", topic: "Hornbill: The Adventure & Silk Road", detail: "Read key extracts, understand parallel worlds concept & Kailash pilgrimage theme" }
+            },
+            {
+                day: 12, phase: "PHASE1", phaseLabel: "Phase 1: Foundation",
+                cs: { topic: "Conditional Statements (`if-elif-else`)", detail: "Nested `if` statements; code quadratic roots, leap year, grade & electricity bill programs" },
+                alt: { subject: "PE", topic: "Unit 4: PE & Sports for CWSN", detail: "Disability vs Disorder, types/causes of disability, adaptive PE & inclusion role" }
+            },
+            {
+                day: 13, phase: "PHASE1", phaseLabel: "Phase 1: Foundation",
+                cs: { topic: "Iterative Statements: `for` Loop & `range()`", detail: "`range(start, stop, step)`; code factorial, sum of series & multiplication tables" },
+                alt: { subject: "ENG", topic: "Hornbill Poem: Father to Son + Snapshots: Summer of White Horse", detail: "Review generational gap poem + Aram & Mourad character sketches" }
+            },
+            {
+                day: 14, phase: "PHASE1", phaseLabel: "Phase 1: Foundation",
+                sunday: { subject: "ENG", title: "Sunday Checkpoint #2: English Reading & Literature", detail: "5:00–6:30 PM: Solve 1 unseen comprehension + 4 Hornbill RTC extracts under time limit" },
+                cs: { topic: "Iterative Statements: `while` Loop", detail: "Reverse a number, palindrome check, Armstrong number & digit-sum programs on laptop" },
+                alt: { subject: "PE", topic: "Unit 5: Physical Fitness, Health & Wellness", detail: "Components of health & skill-related fitness, traditional sports & leadership qualities" }
+            },
+            {
+                day: 15, phase: "PHASE1", phaseLabel: "Phase 1: Foundation",
+                cs: { topic: "Jump Statements (`break`, `continue`) & `else`", detail: "Prime number check with `for-else`, loop tracing & infinite loop pitfalls" },
+                alt: { subject: "ENG", topic: "Snapshots: The Address & Mother's Day", detail: "Read both chapters; highlight war aftermath theme & Mrs. Fitzgerald's satire" }
+            },
+            {
+                day: 16, phase: "PHASE1", phaseLabel: "Phase 1: Foundation",
+                cs: { topic: "Nested Loops & Pattern Printing", detail: "Star/number pyramids, inverted triangles & nested loop variable trace tables" },
+                alt: { subject: "PE", topic: "Unit 6: Test, Measurement & Evaluation (Part 1)", detail: "Concept of test/measurement/evaluation, BMI & Waist-Hip Ratio (WHR) calculations" }
+            },
+
+            // --- PHASE 2: DAYS 17 TO 34 ---
+            {
+                day: 17, phase: "PHASE2", phaseLabel: "Phase 2: Core Mastery",
+                cs: { topic: "Strings: Indexing, Traversal & Slicing", detail: "Positive/negative indexing, `[start:stop:step]` slicing, immutability & `+`/`*` operators" },
+                alt: { subject: "ENG", topic: "Snapshots: Birth & The Tale of Melon City", detail: "Finish remaining NCERT literature chapters; note Andrew Manson's dilemma & irony" }
+            },
+            {
+                day: 18, phase: "PHASE2", phaseLabel: "Phase 2: Core Mastery",
+                cs: { topic: "Built-in String Methods (Part 1)", detail: "`len, capitalize, title, lower, upper, count, find, index, endswith, startswith`" },
+                alt: { subject: "PE", topic: "Unit 6: SAI Khelo India Fitness Tests", detail: "Age group 5–8 yrs & 9–18 yrs test batteries (50m dash, 600m run, sit & reach, pushups)" }
+            },
+            {
+                day: 19, phase: "PHASE2", phaseLabel: "Phase 2: Core Mastery",
+                cs: { topic: "Built-in String Methods (Part 2) & Programs", detail: "`isalnum, isalpha, isdigit, isspace, strip, replace, split, partition`; palindrome/vowel count" },
+                alt: { subject: "ENG", topic: "Poetic Devices Masterclass (All Hornbill Poems)", detail: "Compile & memorize metaphor, simile, personification, transferred epithet & oxymoron examples" }
+            },
+            {
+                day: 20, phase: "PHASE2", phaseLabel: "Phase 2: Core Mastery",
+                cs: { topic: "String & Loop Output-Prediction Drill", detail: "Solve 25 tricky CBSE output questions combining string slicing and `for` loops" },
+                alt: { subject: "PE", topic: "Unit 7: Anatomy & Physiology (Part 1)", detail: "Importance in sports, skeletal system classification of bones & types of joints" }
+            },
+            {
+                day: 21, phase: "PHASE2", phaseLabel: "Phase 2: Core Mastery",
+                sunday: { subject: "PE", title: "Sunday Checkpoint #3: PE Units 1–6 Test", detail: "5:00–6:30 PM: Write timed 3-mark & 5-mark answers using definition + flowchart format" },
+                cs: { topic: "Lists: Creation, Indexing & Slicing", detail: "Mutability of lists, traversal, list aliasing vs copying (`list()`, `copy()`, `[:]`)" },
+                alt: { subject: "ENG", topic: "Literature RTC (Reference to Context) Drill", detail: "Practice 10 extract-based MCQ/short-answer sets across Hornbill & Snapshots" }
+            },
+            {
+                day: 22, phase: "PHASE2", phaseLabel: "Phase 2: Core Mastery",
+                cs: { topic: "List Methods (Part 1)", detail: "`len, list, append, extend, insert, count, index` — practice difference between `append` & `extend`" },
+                alt: { subject: "PE", topic: "Unit 7: Muscular, Respiratory & Circulatory Systems", detail: "Properties of muscles, structure/functions of heart & lungs, tidal volume & vital capacity" }
+            },
+            {
+                day: 23, phase: "PHASE2", phaseLabel: "Phase 2: Core Mastery",
+                cs: { topic: "List Methods (Part 2) & Sorting", detail: "`remove, pop, clear, reverse, sort, sorted, min, max, sum` + second-largest element program" },
+                alt: { subject: "ENG", topic: "Long-Answer Literature Framing (6-Markers)", detail: "Practice 5 comparative/value-based 120–150 word answers with 2-line author openers" }
+            },
+            {
+                day: 24, phase: "PHASE2", phaseLabel: "Phase 2: Core Mastery",
+                cs: { topic: "Nested Lists & Linear Search Programs", detail: "2D matrix traversal, row/column sum, linear search & frequency of elements in a list" },
+                alt: { subject: "PE", topic: "Units 1–7 Quick Revision & Diagram Check", detail: "Revise joint diagrams, heart chambers & Khelo India test norms" }
+            },
+            {
+                day: 25, phase: "PHASE2", phaseLabel: "Phase 2: Core Mastery",
+                cs: { topic: "Tuples: Immutability, Packing & Unpacking", detail: "Single-element tuple comma rule `(5,)`, tuple methods (`count, index`), `sorted()` returning list" },
+                alt: { subject: "ENG", topic: "Creative Writing: Classified Advertisements", detail: "Memorize box formats & word-limit rules for Situation Vacant, To-Let, Sale & Lost/Found" }
+            },
+            {
+                day: 26, phase: "PHASE2", phaseLabel: "Phase 2: Core Mastery",
+                cs: { topic: "Nested Tuples & Tuple Programs", detail: "Modifying list inside a tuple, max/min/mean of numeric tuple & swapping variables" },
+                alt: { subject: "PE", topic: "Unit 8: Kinesiology & Biomechanics (Part 1)", detail: "Definition & importance of biomechanics; Newton's 3 Laws of Motion with sports examples" }
+            },
+            {
+                day: 27, phase: "PHASE2", phaseLabel: "Phase 2: Core Mastery",
+                cs: { topic: "Dictionaries: Key-Value Pairs & Mutability", detail: "Immutable key rule, accessing/updating elements, `in`/`not in` membership checks" },
+                alt: { subject: "ENG", topic: "Creative Writing: Poster Design", detail: "Practice 3 visual poster layouts (social awareness/event) with catchy slogans & box border" }
+            },
+            {
+                day: 28, phase: "PHASE2", phaseLabel: "Phase 2: Core Mastery",
+                sunday: { subject: "CS", title: "Sunday Checkpoint #4: Python Data Structures Test", detail: "5:00–6:30 PM: Solve 25 output/programming Qs on Strings, Lists, Tuples & Dictionaries" },
+                cs: { topic: "Dictionary Methods (Part 1)", detail: "`len, dict, keys, values, items, get, update` — run live snippets on laptop" },
+                alt: { subject: "PE", topic: "Unit 8: Types of Body Movements & Levers", detail: "Flexion, extension, abduction, adduction, circumduction, rotation + equilibrium & center of gravity" }
+            },
+            {
+                day: 29, phase: "PHASE2", phaseLabel: "Phase 2: Core Mastery",
+                cs: { topic: "Dictionary Methods (Part 2)", detail: "`del, clear, fromkeys, copy, pop, popitem, setdefault, max, min, sorted`" },
+                alt: { subject: "ENG", topic: "Creative Writing: Speech Writing", detail: "Memorize formal salutation, engaging hook, body paragraphs & thank-you template (120–150 words)" }
+            },
+            {
+                day: 30, phase: "PHASE2", phaseLabel: "Phase 2: Core Mastery",
+                cs: { topic: "Dictionary Programming Patterns", detail: "Character frequency counter, student marks/phonebook dictionary & merging two dictionaries" },
+                alt: { subject: "PE", topic: "Unit 9: Psychology & Sports (Part 1)", detail: "Growth vs Development, developmental characteristics at infancy, childhood & adolescence" }
+            },
+            {
+                day: 31, phase: "PHASE2", phaseLabel: "Phase 2: Core Mastery",
+                cs: { topic: "Data Structures Combined Output Drill", detail: "Trace 20 mixed questions modifying lists inside dictionaries and slicing tuples" },
+                alt: { subject: "ENG", topic: "Creative Writing: Debate Writing", detail: "Practice 'For' and 'Against' openings ('Honourable judges, I stand to speak against the motion...')" }
+            },
+            {
+                day: 32, phase: "PHASE2", phaseLabel: "Phase 2: Core Mastery",
+                cs: { topic: "Debug & Error-Finding Practice", detail: "Identify syntax, indentation, type & key errors in 20 broken Python code snippets" },
+                alt: { subject: "PE", topic: "Unit 9: Adolescent Problems & Management", detail: "Emotional, social & physical challenges of adolescents + management strategies & team cohesion" }
+            },
+            {
+                day: 33, phase: "PHASE2", phaseLabel: "Phase 2: Core Mastery",
+                cs: { topic: "Python Modules: `math` & `statistics`", detail: "`import` vs `from...import`; `pi, e, sqrt, ceil, floor, pow, fabs, sin/cos`; `mean, median, mode`" },
+                alt: { subject: "ENG", topic: "Grammar: Tenses & Clauses Gap-Filling", detail: "Solve 20 CBSE integrated grammar gap-filling & editing exercises" }
+            },
+            {
+                day: 34, phase: "PHASE2", phaseLabel: "Phase 2: Core Mastery",
+                cs: { topic: "Python Module: `random` (High-Yield!)", detail: "`random(), randint(a,b), randrange(start,stop,step)` — master min/max possible output questions" },
+                alt: { subject: "PE", topic: "Unit 10: Training & Doping in Sports", detail: "Principles of sports training, warming up/limbering down, skill/technique/style & doping side effects" }
+            },
+
+            // --- PHASE 3: DAYS 35 TO 45 ---
+            {
+                day: 35, phase: "PHASE3", phaseLabel: "Phase 3: Papers & Revision",
+                sunday: { subject: "ENG", title: "Sunday Checkpoint #5: English Writing & Grammar", detail: "5:00–6:30 PM: Timed writing test (1 Ad + 1 Poster + 1 Speech/Debate + Grammar)" },
+                cs: { topic: "Society, Law & Ethics (Part 1)", detail: "Digital footprints, net etiquettes, data protection, IPR (copyright, patent, trademark) & FOSS" },
+                alt: { subject: "ENG", topic: "Grammar: Sentence Reordering & Transformation", detail: "Practice 25 jumbled sentence reordering & clause transformation questions" }
+            },
+            {
+                day: 36, phase: "PHASE3", phaseLabel: "Phase 3: Papers & Revision",
+                cs: { topic: "Society, Law & Ethics (Part 2)", detail: "Cybercrime (hacking, phishing, cyberbullying), IT Act, e-waste management & digital safety" },
+                alt: { subject: "PE", topic: "Case-Study Based Questions Drill (All Units)", detail: "Solve 12 CBSE 4-mark case-based passage questions across Yoga, Biomechanics & Training" }
+            },
+            {
+                day: 37, phase: "PHASE3", phaseLabel: "Phase 3: Papers & Revision",
+                cs: { topic: "CS Full-Syllabus Sample Paper #1", detail: "Solve 70-mark sample paper (Focus on Section A MCQs & Section B 2-mark code outputs)" },
+                alt: { subject: "ENG", topic: "Note-Making & Summarization (Passages 1 & 2)", detail: "Practice decimal numbering (1.1, 1.2), 4+ abbreviations key box & 50-word summary" }
+            },
+            {
+                day: 38, phase: "PHASE3", phaseLabel: "Phase 3: Papers & Revision",
+                cs: { topic: "CS Sample Paper #1 Analysis & Code Dry-Run", detail: "Check marking scheme, re-code missed 4/5-mark list/dictionary programs on laptop" },
+                alt: { subject: "PE", topic: "5-Mark Answers Flowchart Drill (Units 1–5)", detail: "Practice writing definition + branching flowchart + bold subheadings on rough sheets" }
+            },
+            {
+                day: 39, phase: "PHASE3", phaseLabel: "Phase 3: Papers & Revision",
+                cs: { topic: "CS Full-Syllabus Sample Paper #2", detail: "Solve 70-mark sample paper under strict exam pacing; draw trace tables for every loop" },
+                alt: { subject: "ENG", topic: "Note-Making & Discursive Comprehension Drill", detail: "Solve 1 unseen factual/case-based passage + 1 note-making passage in 55 minutes" }
+            },
+            {
+                day: 40, phase: "PHASE3", phaseLabel: "Phase 3: Papers & Revision",
+                cs: { topic: "CS Sample Paper #2 Analysis & `random` Drill", detail: "Review errors + solve 15 extra `random.randint`/`randrange` & Boolean logic questions" },
+                alt: { subject: "PE", topic: "5-Mark Answers Flowchart Drill (Units 6–10)", detail: "Practice Newton's laws, SAI tests, skeletal joints & doping 5-markers with flowcharts" }
+            },
+            {
+                day: 41, phase: "PHASE3", phaseLabel: "Phase 3: Papers & Revision",
+                cs: { topic: "CS Full-Syllabus Sample Paper #3", detail: "Solve 70-mark past school final paper; verify clean indentation in handwritten code" },
+                alt: { subject: "ENG", topic: "English Full Sample Paper (Part 1: Reading & Writing)", detail: "Attempt Reading Comprehension + Note-Making + Grammar + Creative Writing in 60 mins" }
+            },
+            {
+                day: 42, phase: "PHASE3", phaseLabel: "Phase 3: Papers & Revision",
+                sunday: { subject: "PE", title: "Sunday Checkpoint #6: Full PE Sample Paper", detail: "5:00–6:30 PM: Solve 70-mark PE Sample Paper focusing on neat diagrams & bullet headings" },
+                cs: { topic: "CS Sample Paper #3 Analysis & Syntax Checklist", detail: "Audit common syntax mistakes (colons, mutable vs immutable, `range` bounds)" },
+                alt: { subject: "PE", topic: "PE Sample Paper Marking Scheme Audit", detail: "Verify keyword density, asana contraindications & formula accuracy against answers" }
+            },
+            {
+                day: 43, phase: "PHASE3", phaseLabel: "Phase 3: Papers & Revision",
+                cs: { topic: "CS Full-Syllabus Sample Paper #4", detail: "Solve 70-mark sample paper; aim for 100% accuracy in Boolean & Number System sections" },
+                alt: { subject: "ENG", topic: "English Full Sample Paper (Part 2: Literature)", detail: "Attempt all RTC extracts, 3-mark short answers & 6-mark long answers in 60 mins" }
+            },
+            {
+                day: 44, phase: "PHASE3", phaseLabel: "Phase 3: Papers & Revision",
+                cs: { topic: "CS Full-Syllabus Sample Paper #5", detail: "Final dress rehearsal paper + review error log from Papers #1–#4" },
+                alt: { subject: "PE", topic: "PE Rapid Formula, Asana & Law Recap", detail: "Final 60-min sweep of BMI/WHR, Newton's Laws, Yoga Asanas & Olympic values" }
+            },
+            {
+                day: 45, phase: "PHASE3", phaseLabel: "Phase 3: Papers & Revision",
+                cs: { topic: "Final CS Cheat-Sheet & Built-in Methods Sweep", detail: "Quick review of all String/List/Tuple/Dict methods, `random` module & Boolean theorems" },
+                alt: { subject: "ENG", topic: "Final English Formats, Authors & Poetic Devices Sweep", detail: "Review box formats (Ad/Poster), Speech/Debate openers & author-chapter checklist" }
+            }
+        ];
+
+        // Storage Key
+        const STORAGE_KEY = 'cbse_class11_45day_tracker_v1';
+        const THEME_KEY = 'cbse_class11_tracker_theme';
+
+        // Application State
+        let completedTasks = {}; // e.g., { "d1-cs": true, "d1-alt": true, "d7-sun": true }
+        let currentSubjectFilter = 'ALL';
+        let currentPhaseFilter = 'ALL';
+        let currentStatusFilter = 'ALL';
+        let currentSearchQuery = '';
+        let toastTimeout = null;
+
+        // DOM Elements
+        const daysContainer = document.getElementById('daysContainer');
+        const emptyState = document.getElementById('emptyState');
+        const overallPctText = document.getElementById('overallPctText');
+        const tasksCountText = document.getElementById('tasksCountText');
+        const daysCompletedText = document.getElementById('daysCompletedText');
+        const daysRemainingText = document.getElementById('daysRemainingText');
+        const overallBar = document.getElementById('overallBar');
+        const hoursLoggedText = document.getElementById('hoursLoggedText');
+
+        const csPctText = document.getElementById('csPctText');
+        const csBar = document.getElementById('csBar');
+        const csTasksText = document.getElementById('csTasksText');
+
+        const engPctText = document.getElementById('engPctText');
+        const engBar = document.getElementById('engBar');
+        const engTasksText = document.getElementById('engTasksText');
+
+        const pePctText = document.getElementById('pePctText');
+        const peBar = document.getElementById('peBar');
+        const peTasksText = document.getElementById('peTasksText');
+
+        const showingCountText = document.getElementById('showingCountText');
+        const phaseFilter = document.getElementById('phaseFilter');
+        const statusFilter = document.getElementById('statusFilter');
+        const searchInput = document.getElementById('searchInput');
+        const saveToast = document.getElementById('saveToast');
+
+        // Initialize Theme
+        function initTheme() {
+            const savedTheme = localStorage.getItem(THEME_KEY);
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        }
+
+        // Load & Save Progress
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    completedTasks = JSON.parse(raw) || {};
+                }
+            } catch (e) {
+                console.error('Could not load saved progress:', e);
+                completedTasks = {};
+            }
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(completedTasks));
+                showSaveToast();
+            } catch (e) {
+                console.error('Could not save progress:', e);
+            }
+        }
+
+        function showSaveToast() {
+            saveToast.classList.remove('opacity-0');
+            saveToast.classList.add('opacity-100');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                saveToast.classList.remove('opacity-100');
+                saveToast.classList.add('opacity-0');
+            }, 1600);
+        }
+
+        // Helper: Check if a specific day has all its tasks completed
+        function isDayFullyCompleted(item) {
+            const csDone = !!completedTasks[`d${item.day}-cs`];
+            const altDone = !!completedTasks[`d${item.day}-alt`];
+            const sunDone = item.sunday ? !!completedTasks[`d${item.day}-sun`] : true;
+            return csDone && altDone && sunDone;
+        }
+
+        // Update Dashboard Statistics
+        function updateDashboard() {
+            let totalTasks = 0;
+            let doneTasks = 0;
+
+            let csTotal = 0, csDone = 0;
+            let engTotal = 0, engDone = 0;
+            let peTotal = 0, peDone = 0;
+
+            let fullyCompletedDays = 0;
+            let hoursLogged = 0;
+
+            syllabusData.forEach(item => {
+                // CS Task (1.5 hrs)
+                totalTasks++;
+                csTotal++;
+                if (completedTasks[`d${item.day}-cs`]) {
+                    doneTasks++;
+                    csDone++;
+                    hoursLogged += 1.5;
+                }
+
+                // Alternating ENG/PE Task (1.0 hr)
+                totalTasks++;
+                if (item.alt.subject === 'ENG') {
+                    engTotal++;
+                    if (completedTasks[`d${item.day}-alt`]) {
+                        doneTasks++;
+                        engDone++;
+                        hoursLogged += 1.0;
+                    }
+                } else {
+                    peTotal++;
+                    if (completedTasks[`d${item.day}-alt`]) {
+                        doneTasks++;
+                        peDone++;
+                        hoursLogged += 1.0;
+                    }
+                }
+
+                // Sunday Checkpoint (Bonus milestone, included in total tasks)
+                if (item.sunday) {
+                    totalTasks++;
+                    if (completedTasks[`d${item.day}-sun`]) {
+                        doneTasks++;
+                    }
+                }
+
+                if (isDayFullyCompleted(item)) {
+                    fullyCompletedDays++;
+                }
+            });
+
+            const overallPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+            const csPct = csTotal ? Math.round((csDone / csTotal) * 100) : 0;
+            const engPct = engTotal ? Math.round((engDone / engTotal) * 100) : 0;
+            const pePct = peTotal ? Math.round((peDone / peTotal) * 100) : 0;
+
+            overallPctText.textContent = `${overallPct}%`;
+            tasksCountText.textContent = `${doneTasks} / ${totalTasks} tasks done`;
+            daysCompletedText.textContent = fullyCompletedDays;
+            daysRemainingText.textContent = `${45 - fullyCompletedDays} days remaining`;
+            overallBar.style.width = `${overallPct}%`;
+            hoursLoggedText.textContent = `${hoursLogged.toFixed(1)} hrs logged`;
+
+            csPctText.textContent = `${csPct}%`;
+            csBar.style.width = `${csPct}%`;
+            csTasksText.textContent = `${csDone} / ${csTotal} sessions`;
+
+            engPctText.textContent = `${engPct}%`;
+            engBar.style.width = `${engPct}%`;
+            engTasksText.textContent = `${engDone} / ${engTotal} sessions`;
+
+            pePctText.textContent = `${pePct}%`;
+            peBar.style.width = `${pePct}%`;
+            peTasksText.textContent = `${peDone} / ${peTotal} sessions`;
+        }
+
+        // Render Day Cards based on Active Filters
+        function renderDays() {
+            const query = currentSearchQuery.trim().toLowerCase();
+
+            const filtered = syllabusData.filter(item => {
+                // Phase filter
+                if (currentPhaseFilter !== 'ALL' && item.phase !== currentPhaseFilter) {
+                    return false;
+                }
+
+                // Subject filter
+                if (currentSubjectFilter === 'ENG' && item.alt.subject !== 'ENG') return false;
+                if (currentSubjectFilter === 'PE' && item.alt.subject !== 'PE') return false;
+                if (currentSubjectFilter === 'SUNDAY' && !item.sunday) return false;
+
+                // Status filter
+                const dayDone = isDayFullyCompleted(item);
+                if (currentStatusFilter === 'COMPLETED' && !dayDone) return false;
+                if (currentStatusFilter === 'PENDING' && dayDone) return false;
+
+                // Search query filter
+                if (query) {
+                    const haystack = [
+                        `day ${item.day}`,
+                        item.phaseLabel,
+                        item.cs.topic,
+                        item.cs.detail,
+                        item.alt.topic,
+                        item.alt.detail,
+                        item.alt.subject === 'ENG' ? 'english' : 'physical education pe',
+                        item.sunday ? `${item.sunday.title} ${item.sunday.detail}` : ''
+                    ].join(' ').toLowerCase();
+
+                    if (!haystack.includes(query)) return false;
+                }
+
+                return true;
+            });
+
+            showingCountText.textContent = filtered.length === 45
+                ? 'Showing all 45 days'
+                : `Showing ${filtered.length} of 45 days`;
+
+            if (filtered.length === 0) {
+                daysContainer.innerHTML = '';
+                daysContainer.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            daysContainer.classList.remove('hidden');
+
+            daysContainer.innerHTML = filtered.map(item => {
+                const csId = `d${item.day}-cs`;
+                const altId = `d${item.day}-alt`;
+                const sunId = `d${item.day}-sun`;
+
+                const csChecked = !!completedTasks[csId];
+                const altChecked = !!completedTasks[altId];
+                const sunChecked = !!completedTasks[sunId];
+                const allDone = isDayFullyCompleted(item);
+
+                const isEng = item.alt.subject === 'ENG';
+                const altBadgeClasses = isEng
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60'
+                    : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/60';
+                const altLabel = isEng ? 'English Core • 1.0 hr' : 'Physical Ed. • 1.0 hr';
+
+                const phaseBadgeClasses = item.phase === 'PHASE1'
+                    ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50'
+                    : item.phase === 'PHASE2'
+                        ? 'text-violet-600 dark:text-violet-400 bg-violet-50 dark:bg-violet-950/50'
+                        : 'text-fuchsia-600 dark:text-fuchsia-400 bg-fuchsia-50 dark:bg-fuchsia-950/50';
+
+                // Dim non-CS block when "CS Only" filter is selected
+                const showAltBlock = currentSubjectFilter !== 'CS';
+
+                return `
+                <article id="day-card-${item.day}" class="group rounded-2xl border transition-all duration-200 flex flex-col justify-between ${
+                    allDone
+                        ? 'bg-emerald-50/30 dark:bg-emerald-950/15 border-emerald-300/80 dark:border-emerald-800/60'
+                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'
+                } shadow-sm">
+                    <div>
+                        <!-- Card Header -->
+                        <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${
+                                    allDone
+                                        ? 'bg-emerald-600 text-white'
+                                        : 'bg-slate-900 text-white dark:bg-slate-800 dark:text-slate-100'
+                                }">
+                                    Day ${item.day}
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${phaseBadgeClasses}">
+                                    ${item.phaseLabel}
+                                </span>
+                            </div>
+                            <button
+                                type="button"
+                                data-toggle-day="${item.day}"
+                                class="text-[11px] font-semibold px-2.5 py-1 rounded-lg transition ${
+                                    allDone
+                                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300'
+                                        : 'bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300'
+                                }"
+                            >
+                                ${allDone ? '✓ Day Done' : 'Mark Day Done'}
+                            </button>
+                        </div>
+
+                        <!-- Tasks Container -->
+                        <div class="p-4 space-y-3">
+                            <!-- CS Task (3:30 - 5:00 PM) -->
+                            <label for="${csId}" class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
+                                csChecked
+                                    ? 'bg-slate-50/80 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800'
+                                    : 'bg-blue-50/40 dark:bg-blue-950/20 border-blue-100 dark:border-blue-900/40 hover:border-blue-300 dark:hover:border-blue-700'
+                            }">
+                                <input
+                                    id="${csId}"
+                                    type="checkbox"
+                                    data-task-id="${csId}"
+                                    ${csChecked ? 'checked' : ''}
+                                    class="checkbox-pop mt-0.5 w-4 h-4 rounded text-blue-600 border-slate-300 dark:border-slate-600 focus:ring-blue-500 cursor-pointer"
+                                >
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/60">
+                                            Computer Science • 1.5 hrs
+                                        </span>
+                                        <span class="text-[10px] font-medium text-slate-400">3:30–5:00 PM</span>
+                                    </div>
+                                    <p class="text-xs font-bold leading-snug ${csChecked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-slate-100'}">
+                                        ${item.cs.topic}
+                                    </p>
+                                    <p class="text-[11px] mt-1 leading-relaxed ${csChecked ? 'text-slate-400 dark:text-slate-600' : 'text-slate-600 dark:text-slate-400'}">
+                                        ${item.cs.detail}
+                                    </p>
+                                </div>
+                            </label>
+
+                            <!-- Alternating English (Odd) / PE (Even) Task (8:30 - 9:30 PM) -->
+                            ${showAltBlock ? `
+                            <label for="${altId}" class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
+                                altChecked
+                                    ? 'bg-slate-50/80 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800'
+                                    : isEng
+                                        ? 'bg-emerald-50/35 dark:bg-emerald-950/15 border-emerald-100 dark:border-emerald-900/40 hover:border-emerald-300 dark:hover:border-emerald-700'
+                                        : 'bg-amber-50/35 dark:bg-amber-950/15 border-amber-100 dark:border-amber-900/40 hover:border-amber-300 dark:hover:border-amber-700'
+                            }">
+                                <input
+                                    id="${altId}"
+                                    type="checkbox"
+                                    data-task-id="${altId}"
+                                    ${altChecked ? 'checked' : ''}
+                                    class="checkbox-pop mt-0.5 w-4 h-4 rounded ${isEng ? 'text-emerald-600 focus:ring-emerald-500' : 'text-amber-600 focus:ring-amber-500'} border-slate-300 dark:border-slate-600 cursor-pointer"
+                                >
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold border ${altBadgeClasses}">
+                                            ${altLabel}
+                                        </span>
+                                        <span class="text-[10px] font-medium text-slate-400">8:30–9:30 PM</span>
+                                    </div>
+                                    <p class="text-xs font-bold leading-snug ${altChecked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-slate-100'}">
+                                        ${item.alt.topic}
+                                    </p>
+                                    <p class="text-[11px] mt-1 leading-relaxed ${altChecked ? 'text-slate-400 dark:text-slate-600' : 'text-slate-600 dark:text-slate-400'}">
+                                        ${item.alt.detail}
+                                    </p>
+                                </div>
+                            </label>
+                            ` : ''}
+
+                            <!-- Optional Sunday Mock Checkpoint -->
+                            ${item.sunday ? `
+                            <label for="${sunId}" class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
+                                sunChecked
+                                    ? 'bg-slate-50/80 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800'
+                                    : 'bg-purple-50/50 dark:bg-purple-950/25 border-purple-200/80 dark:border-purple-800/50 hover:border-purple-400 dark:hover:border-purple-600'
+                            }">
+                                <input
+                                    id="${sunId}"
+                                    type="checkbox"
+                                    data-task-id="${sunId}"
+                                    ${sunChecked ? 'checked' : ''}
+                                    class="checkbox-pop mt-0.5 w-4 h-4 rounded text-purple-600 border-slate-300 dark:border-slate-600 focus:ring-purple-500 cursor-pointer"
+                                >
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/70 dark:text-purple-200">
+                                            ★ Weekly Sunday Checkpoint
+                                        </span>
+                                        <span class="text-[10px] font-medium text-purple-600 dark:text-purple-400">5:00–6:30 PM</span>
+                                    </div>
+                                    <p class="text-xs font-bold leading-snug ${sunChecked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-purple-950 dark:text-purple-100'}">
+                                        ${item.sunday.title}
+                                    </p>
+                                    <p class="text-[11px] mt-1 leading-relaxed ${sunChecked ? 'text-slate-400 dark:text-slate-600' : 'text-purple-800/90 dark:text-purple-300/90'}">
+                                        ${item.sunday.detail}
+                                    </p>
+                                </div>
+                            </label>
+                            ` : ''}
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // Event Delegation for Task Checkboxes and "Mark Day Done" Buttons
+        daysContainer.addEventListener('change', (e) => {
+            const taskId = e.target.getAttribute('data-task-id');
+            if (!taskId) return;
+
+            if (e.target.checked) {
+                completedTasks[taskId] = true;
+            } else {
+                delete completedTasks[taskId];
+            }
+
+            saveProgress();
+            updateDashboard();
+            renderDays();
+        });
+
+        daysContainer.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-toggle-day]');
+            if (!btn) return;
+
+            const dayNum = parseInt(btn.getAttribute('data-toggle-day'), 10);
+            const item = syllabusData.find(d => d.day === dayNum);
+            if (!item) return;
+
+            const targetState = !isDayFullyCompleted(item);
+
+            if (targetState) {
+                completedTasks[`d${dayNum}-cs`] = true;
+                completedTasks[`d${dayNum}-alt`] = true;
+                if (item.sunday) completedTasks[`d${dayNum}-sun`] = true;
+            } else {
+                delete completedTasks[`d${dayNum}-cs`];
+                delete completedTasks[`d${dayNum}-alt`];
+                if (item.sunday) delete completedTasks[`d${dayNum}-sun`];
+            }
+
+            saveProgress();
+            updateDashboard();
+            renderDays();
+        });
+
+        // Subject Filter Buttons
+        document.querySelectorAll('.subject-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentSubjectFilter = btn.getAttribute('data-filter-subject');
+                document.querySelectorAll('.subject-btn').forEach(b => {
+                    b.className = 'subject-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition';
+                });
+                btn.className = 'subject-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition';
+                renderDays();
+            });
+        });
+
+        // Phase, Status & Search Inputs
+        phaseFilter.addEventListener('change', (e) => {
+            currentPhaseFilter = e.target.value;
+            renderDays();
+        });
+
+        statusFilter.addEventListener('change', (e) => {
+            currentStatusFilter = e.target.value;
+            renderDays();
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            currentSearchQuery = e.target.value;
+            renderDays();
+        });
+
+        document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+            currentSubjectFilter = 'ALL';
+            currentPhaseFilter = 'ALL';
+            currentStatusFilter = 'ALL';
+            currentSearchQuery = '';
+            phaseFilter.value = 'ALL';
+            statusFilter.value = 'ALL';
+            searchInput.value = '';
+            document.querySelectorAll('.subject-btn').forEach(b => {
+                const isAll = b.getAttribute('data-filter-subject') === 'ALL';
+                b.className = isAll
+                    ? 'subject-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition'
+                    : 'subject-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition';
+            });
+            renderDays();
+        });
+
+        // Jump to Next Pending Day
+        document.getElementById('jumpNextPendingBtn').addEventListener('click', () => {
+            const nextPending = syllabusData.find(item => !isDayFullyCompleted(item));
+            if (!nextPending) return;
+
+            // Ensure filters don't hide the target day
+            currentSubjectFilter = 'ALL';
+            currentPhaseFilter = 'ALL';
+            currentStatusFilter = 'ALL';
+            currentSearchQuery = '';
+            phaseFilter.value = 'ALL';
+            statusFilter.value = 'ALL';
+            searchInput.value = '';
+            document.querySelectorAll('.subject-btn').forEach(b => {
+                const isAll = b.getAttribute('data-filter-subject') === 'ALL';
+                b.className = isAll
+                    ? 'subject-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition'
+                    : 'subject-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition';
+            });
+            renderDays();
+
+            const cardEl = document.getElementById(`day-card-${nextPending.day}`);
+            if (cardEl) {
+                cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                cardEl.classList.add('ring-2', 'ring-indigo-500');
+                setTimeout(() => cardEl.classList.remove('ring-2', 'ring-indigo-500'), 1800);
+            }
+        });
+
+        // Modals: High-Yield Rules & Reset Confirmation
+        const rulesModal = document.getElementById('rulesModal');
+        const resetModal = document.getElementById('resetModal');
+
+        document.getElementById('openRulesBtn').addEventListener('click', () => {
+            rulesModal.classList.remove('hidden');
+            rulesModal.classList.add('flex');
+        });
+        const closeRules = () => {
+            rulesModal.classList.add('hidden');
+            rulesModal.classList.remove('flex');
+        };
+        document.getElementById('closeRulesBtn').addEventListener('click', closeRules);
+        document.getElementById('closeRulesFooterBtn').addEventListener('click', closeRules);
+        rulesModal.addEventListener('click', (e) => {
+            if (e.target === rulesModal) closeRules();
+        });
+
+        document.getElementById('openResetModalBtn').addEventListener('click', () => {
+            resetModal.classList.remove('hidden');
+            resetModal.classList.add('flex');
+        });
+        const closeReset = () => {
+            resetModal.classList.add('hidden');
+            resetModal.classList.remove('flex');
+        };
+        document.getElementById('cancelResetBtn').addEventListener('click', closeReset);
+        resetModal.addEventListener('click', (e) => {
+            if (e.target === resetModal) closeReset();
+        });
+        document.getElementById('confirmResetBtn').addEventListener('click', () => {
+            completedTasks = {};
+            saveProgress();
+            updateDashboard();
+            renderDays();
+            closeReset();
+        });
+
+        // Theme Toggle Listener
+        document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+
+        // Boot Application
+        initTheme();
+        loadProgress();
+        updateDashboard();
+        renderDays();
+    </script>
+    <script>
+        if('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js');
+    }
+    </script>
+</body>
+</html>

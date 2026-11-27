@@ -1,0 +1,1313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEE Class 11 Revision Tracker (Feb – Mar) — Maths & Physics</title>
+    <!-- Tailwind CSS -->
+    <script src="standalone.js"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.6);
+        }
+        .checkbox-pop:checked {
+            animation: pop 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes pop {
+            0% { transform: scale(0.85); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+    </style>
+    <link rel="manifest" href="manifest.json">
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-600 flex items-center justify-center text-white font-bold shadow-sm">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                        JEE Class 11 Revision Tracker (Feb – Mar)
+                    </h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                        56-Day Two-Pass Master Schedule • Maths (7:15–10:15 AM) &amp; Physics (11:15 AM–2:15 PM) + Mistake Log (6:30–7:30 PM)
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                <!-- Jump to Next Pending Day -->
+                <button id="jumpNextPendingBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/60 dark:hover:bg-indigo-900/60 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                    <span>Jump to Next Pending Day</span>
+                </button>
+
+                <!-- JEE Revision Rules Modal Button -->
+                <button id="openRulesBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60 dark:hover:bg-amber-900/50 transition">
+                    <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>JEE Revision Rules</span>
+                </button>
+
+                <!-- Dark/Light Theme Toggle -->
+                <button id="themeToggleBtn" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">
+                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+
+                <!-- Reset Progress Button -->
+                <button id="openResetModalBtn" title="Reset All Progress" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-rose-50 hover:text-rose-600 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-rose-950/50 dark:hover:text-rose-400 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    <span class="hidden sm:inline">Reset</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- 1. Live Progress Dashboard (4 Top Cards) -->
+        <section aria-label="Progress Overview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Card 1: Overall Revision Mastery -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Overall Revision Mastery</span>
+                        <div class="mt-1 flex items-baseline gap-2.5">
+                            <span id="overallPctText" class="text-3xl font-extrabold text-slate-900 dark:text-white">0%</span>
+                            <span id="tasksCountText" class="text-xs font-medium text-slate-500 dark:text-slate-400">0 / 160 blocks</span>
+                        </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 text-xs font-bold">
+                        <span id="daysCompletedText">0</span> / 56 Days
+                    </span>
+                </div>
+                <div class="mt-4">
+                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div id="overallBar" class="h-full bg-gradient-to-r from-indigo-600 to-cyan-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <p id="daysRemainingText" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">56 days remaining (Feb 1 – Mar 28)</p>
+                </div>
+            </div>
+
+            <!-- Card 2: Total Study Hours Logged -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">Total Study Hours Logged</span>
+                        <div class="mt-1 flex items-baseline gap-2">
+                            <span id="hoursLoggedText" class="text-3xl font-extrabold text-slate-900 dark:text-white">0.0</span>
+                            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">/ 376.0 hrs</span>
+                        </div>
+                    </div>
+                    <span class="px-2 py-1 rounded-lg bg-violet-50 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300 text-[11px] font-bold">
+                        <span id="mocksDoneText">0</span> / 8 Mocks
+                    </span>
+                </div>
+                <div class="mt-4">
+                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div id="hoursBar" class="h-full bg-violet-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">48 Study Days (7h) + 8 Sundays (5h)</p>
+                </div>
+            </div>
+
+            <!-- Card 3: JEE Mathematics Progress -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-400">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                        JEE Mathematics
+                    </span>
+                    <span id="mathPctText" class="text-2xl font-extrabold text-slate-900 dark:text-white">0%</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">144.0 Hrs • 7:15–10:15 AM (3.0h/day)</p>
+                <div class="mt-3">
+                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div id="mathBar" class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <p id="mathTasksText" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">0 / 48 blocks • Pass 1 &amp; Pass 2</p>
+                </div>
+            </div>
+
+            <!-- Card 4: JEE Physics Progress -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-700 dark:text-cyan-400">
+                        <span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>
+                        JEE Physics
+                    </span>
+                    <span id="physPctText" class="text-2xl font-extrabold text-slate-900 dark:text-white">0%</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">144.0 Hrs • 11:15 AM–2:15 PM (3.0h/day)</p>
+                <div class="mt-3">
+                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div id="physBar" class="h-full bg-cyan-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <p id="physTasksText" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">0 / 48 blocks • Pass 1 &amp; Pass 2</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Filter & Search Control Bar -->
+        <section aria-label="Filters" class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                <!-- Phase Filter Pills -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-0.5">Phase:</span>
+                    <button data-filter-phase="ALL" class="phase-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">All Days (56)</button>
+                    <button data-filter-phase="PHASE1" class="phase-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">Phase 1: Feb First Pass (Days 1–28)</button>
+                    <button data-filter-phase="PHASE2" class="phase-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">Phase 2: Mar Second Pass &amp; Mocks (Days 29–56)</button>
+                </div>
+
+                <!-- Focus Filter Pills -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-0.5">Focus:</span>
+                    <button data-filter-focus="ALL" class="focus-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-600 text-white transition">All</button>
+                    <button data-filter-focus="STUDY" class="focus-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">Maths &amp; Physics Study Days</button>
+                    <button data-filter-focus="SUNDAY" class="focus-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">Sunday Mock &amp; Analysis (8)</button>
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <!-- Status Dropdown + Search Input -->
+                <div class="flex flex-wrap items-center gap-2.5 flex-1">
+                    <select id="statusFilter" aria-label="Filter by Status" class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="ALL">Status: All</option>
+                        <option value="PENDING">Status: Pending</option>
+                        <option value="COMPLETED">Status: Completed</option>
+                    </select>
+
+                    <div class="relative flex-1 max-w-md">
+                        <input id="searchInput" type="text" placeholder="Search chapter or topic (e.g., Rotational, Conic, Trigonometry, Thermodynamics, Mock)..." class="w-full pl-8 pr-3 py-2 rounded-xl text-xs bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between sm:justify-end gap-3 text-xs text-slate-500 dark:text-slate-400">
+                    <span id="showingCountText">Showing all 56 days</span>
+                    <button id="quickResetFilterBtn" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline hidden">Clear Filters</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 56-Day Revision Cards Grid -->
+        <section id="daysContainer" aria-label="56-Day JEE Revision Schedule" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            <!-- Populated dynamically via JS -->
+        </section>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-10 border border-slate-200 dark:border-slate-800 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 mx-auto flex items-center justify-center text-slate-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">No schedule days match your current filters</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">Try clearing your search keyword or resetting the phase, focus, and status filters.</p>
+            <button id="clearFiltersBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">Reset All Filters</button>
+        </div>
+
+    </main>
+
+    <!-- JEE Revision Rules Modal -->
+    <div id="rulesModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900/50">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </span>
+                    <div>
+                        <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Active-Recall JEE Revision Protocol</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">High-efficiency rules for Class 11 Maths &amp; Physics mastery</p>
+                    </div>
+                </div>
+                <button id="closeRulesBtn" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-4 text-sm">
+                <!-- Rule 1 -->
+                <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/50 space-y-1.5">
+                    <h3 class="font-bold text-indigo-800 dark:text-indigo-300">1. Zero Passive Lecture Re-Watching</h3>
+                    <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                        Never re-watch full theory lectures during revision. Spend the first <strong>30–40 minutes</strong> of each block reading your short notes and deriving key formulas, graphs, and boundary/edge conditions on blank rough paper from memory before touching PYQs.
+                    </p>
+                </div>
+
+                <!-- Rule 2 -->
+                <div class="p-4 rounded-xl bg-cyan-50/70 dark:bg-cyan-950/30 border border-cyan-200/80 dark:border-cyan-800/50 space-y-1.5">
+                    <h3 class="font-bold text-cyan-800 dark:text-cyan-300">2. The "First 3 Steps" Rule on Solved Examples</h3>
+                    <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                        Never passively read a solved example. Cover the solution, draw the Free Body Diagram (Physics) or domain/graph sketch (Maths), and write the <strong>first 3 steps independently</strong>. Only uncover the solution after you commit to an approach on paper.
+                    </p>
+                </div>
+
+                <!-- Rule 3 -->
+                <div class="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-800/50 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-rose-800 dark:text-rose-300">3. Mistake Notebook Taxonomy (6:30 PM – 7:30 PM)</h3>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/70 text-rose-700 dark:text-rose-300">1.0 Hr Daily</span>
+                    </div>
+                    <p class="text-xs text-slate-700 dark:text-slate-300">Classify every wrong or unattempted problem from your morning/afternoon blocks into one of 4 buckets:</p>
+                    <ul class="list-disc pl-5 space-y-1 text-xs text-slate-700 dark:text-slate-300">
+                        <li><strong>[S] Sign / Calculation Slip:</strong> Silly algebra, unit conversion, or sign error under time pressure.</li>
+                        <li><strong>[F] Formula Recall Gap:</strong> Forgot an identity, moment of inertia, or standard result.</li>
+                        <li><strong>[B] Missed Boundary / Edge Case:</strong> Forgot domain restrictions, inequality equality signs, or limiting friction checks.</li>
+                        <li><strong>[C] Concept Misapplication:</strong> Applied conservation laws or formulas where validity conditions failed.</li>
+                    </ul>
+                </div>
+
+                <!-- Rule 4 -->
+                <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-amber-800 dark:text-amber-300">4. Sunday 3-Hr Mock + 2-Hr Error Analysis Protocol</h3>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/70 text-amber-700 dark:text-amber-300">8 Sundays</span>
+                    </div>
+                    <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <strong>9:00 AM – 12:00 PM:</strong> Sit for a strict 3-hour CBT-style Class 11 mock test with zero breaks.<br>
+                        <strong>2:00 PM – 4:00 PM:</strong> Re-solve every unattempted and incorrect question without looking at the key first, log the root cause in your Mistake Notebook, and tag weak chapters for March Pass 2 repair.
+                    </p>
+                </div>
+            </div>
+
+            <div class="px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 flex justify-end">
+                <button id="closeRulesFooterBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">Back to 56-Day Tracker</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Confirmation Modal -->
+    <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+            <div class="flex items-center gap-3 text-rose-600 dark:text-rose-400">
+                <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/70 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Reset All 56-Day JEE Progress?</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">This will clear all checked Maths, Physics, Mistake Log, and Sunday Mock blocks.</p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2.5 pt-2">
+                <button id="cancelResetBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">Cancel</button>
+                <button id="confirmResetBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 transition">Yes, Reset Progress</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auto-save Notification Toast -->
+    <div id="saveToast" class="fixed bottom-4 right-4 z-40 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium shadow-lg border border-slate-700 opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>JEE progress saved</span>
+    </div>
+
+    <script>
+        // Complete 56-Day Class 11 JEE Revision Schedule (Feb 1 – Mar 28)
+        const jeeScheduleData = [
+            {
+                day: 1, dateLabel: "Feb 1", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Basic Maths, Inequalities & Logarithms", target: "30m wavy-curve & log property proofs + 35 PYQs (modulus & log equations)" },
+                physics: { chapter: "Units, Dimensions & Error Analysis", target: "40m dimensional formulas & Vernier/Screw Gauge notes + 30 error propagation PYQs" },
+                mistakeLog: "Log modulus domain sign slips & significant figure rounding traps"
+            },
+            {
+                day: 2, dateLabel: "Feb 2", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Sets, Relations & Functions (Part 1)", target: "30m domain/range rules & standard graph transformations + 30 mixed PYQs" },
+                physics: { chapter: "Vectors & Kinematics 1D", target: "40m dot/cross product & v-t / a-t graph area/slope notes + 30 multi-concept problems" },
+                mistakeLog: "Review square-root/log domain edge cases & 1D retardation turning-point errors"
+            },
+            {
+                day: 3, dateLabel: "Feb 3", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Functions & Graphs (Part 2)", target: "30m greatest integer [x], fractional part {x}, odd/even & periodic functions + 35 PYQs" },
+                physics: { chapter: "Kinematics 2D: Projectile & Relative Motion", target: "40m trajectory equation, inclined-plane projectile & river-boat/rain-man notes + 30 PYQs" },
+                mistakeLog: "Document [x] boundary discontinuities & relative velocity vector angle errors"
+            },
+            {
+                day: 4, dateLabel: "Feb 4", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Quadratic Equations (Part 1)", target: "30m Nature of roots, symmetric functions & common root conditions + 35 PYQs (2021–2026)" },
+                physics: { chapter: "Newton's Laws of Motion (NLM)", target: "40m FBD methodology, constraint relations (pulley-wedge) & pseudo force + 30 problems" },
+                mistakeLog: "Record common-root determinant slips & string-constraint sign conventions"
+            },
+            {
+                day: 5, dateLabel: "Feb 5", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Quadratic Equations: Location of Roots", target: "30m deriving all 6 location-of-roots parabola conditions + 30 parameter-range PYQs" },
+                physics: { chapter: "Friction & Block-on-Block Systems", target: "40m static vs kinetic friction graphs, angle of repose & two-block slipping + 28 PYQs" },
+                mistakeLog: "Review D >= 0 boundary misses in location of roots & two-block common acceleration checks"
+            },
+            {
+                day: 6, dateLabel: "Feb 6", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Complex Numbers (Part 1: Algebra & Modulus)", target: "30m iota powers, conjugate/modulus/argument properties & triangle inequality + 35 PYQs" },
+                physics: { chapter: "Circular Motion (Kinematics & Dynamics)", target: "40m radial/tangential acceleration, banking of roads & conical pendulum + 28 problems" },
+                mistakeLog: "Log principal argument quadrant errors & centrifugal vs centripetal frame confusion"
+            },
+            {
+                day: 7, dateLabel: "Feb 7", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: true,
+                mockTest: { title: "Sunday Mock #1: Part-Syllabus Class 11 JEE Test", target: "9:00 AM – 12:00 PM • Maths (Basic Maths, Sets/Functions, Quadratics, Complex Pt 1) + Physics (Units, Kinematics, NLM, Friction, Circular)" },
+                errorAnalysis: { title: "Deep Error Analysis & Mistake Notebook Audit", target: "2:00 PM – 4:00 PM • Re-solve all skipped/wrong Qs, tag [S/F/B/C] errors & plan Week 2 fixes" }
+            },
+            {
+                day: 8, dateLabel: "Feb 8", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Complex Numbers (Part 2: Geometry & Cube Roots)", target: "30m rotation theorem, locus (circles/lines) & 1, ω, ω² identities + 30 PYQs" },
+                physics: { chapter: "Work, Energy & Power (Part 1)", target: "40m Work-Energy theorem, conservative forces & potential energy U(x) curves + 30 PYQs" },
+                mistakeLog: "Record Argand-plane locus edge cases & non-conservative work sign errors"
+            },
+            {
+                day: 9, dateLabel: "Feb 9", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Sequences & Series (Part 1: AP, GP & HP)", target: "30m nth term, sum properties, AM-GM-HM inequalities & insertion of means + 35 PYQs" },
+                physics: { chapter: "Work, Energy & Power (Vertical Circular Motion)", target: "40m VCM critical speeds (√5gR, √2gR), spring-mass energy & power + 28 multi-concept Qs" },
+                mistakeLog: "Log AM >= GM positivity condition misses & VCM tension-zero vs velocity-zero points"
+            },
+            {
+                day: 10, dateLabel: "Feb 10", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Sequences & Series (Part 2: AGP & Sigma Series)", target: "30m AGP sum derivation, method of differences (telescopic series) & Vn method + 35 PYQs" },
+                physics: { chapter: "Centre of Mass & Momentum Conservation", target: "40m COM of continuous bodies (rod, ring, disc, cone) & cavity problems + 28 PYQs" },
+                mistakeLog: "Review telescopic series index limits & negative-mass cavity COM sign slips"
+            },
+            {
+                day: 11, dateLabel: "Feb 11", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Permutations & Combinations (Part 1)", target: "30m Fundamental counting principle, gap/string method & identical objects + 35 PYQs" },
+                physics: { chapter: "Collisions (1D & 2D Oblique)", target: "40m coefficient of restitution (e), head-on & oblique elastic collisions + 28 problems" },
+                mistakeLog: "Log overcounting cases in P&C arrangements & oblique collision line-of-impact components"
+            },
+            {
+                day: 12, dateLabel: "Feb 12", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Permutations & Combinations (Part 2)", target: "30m circular permutations, derangements, multinomial theorem & divisors + 35 PYQs" },
+                physics: { chapter: "Rotational Motion (Part 1: Moment of Inertia & Torque)", target: "40m parallel/perpendicular axis theorems, standard MOI table & τ = Iα + 28 PYQs" },
+                mistakeLog: "Review stars-and-bars zero-allowance conditions & MOI axis-shift distance errors"
+            },
+            {
+                day: 13, dateLabel: "Feb 13", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Binomial Theorem (Part 1: General & Middle Term)", target: "30m Tr+1 formula, rational/irrational terms & greatest term/coefficient + 35 PYQs" },
+                physics: { chapter: "Rotational Motion (Part 2: Rolling & Angular Momentum)", target: "40m pure rolling on incline, instantaneous axis of rotation & L conservation + 25 PYQs" },
+                mistakeLog: "Document binomial index-shift errors & rolling friction direction on accelerated surfaces"
+            },
+            {
+                day: 14, dateLabel: "Feb 14", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: true,
+                mockTest: { title: "Sunday Mock #2: Mechanics & Algebra Part Test", target: "9:00 AM – 12:00 PM • Maths (Complex Pt 2, Sequences, P&C, Binomial Pt 1) + Physics (WEP, COM, Collisions, Rotation)" },
+                errorAnalysis: { title: "Deep Error Analysis & Mistake Notebook Audit", target: "2:00 PM – 4:00 PM • Re-solve Rotation & P&C bottlenecks, update formula sheet & tag error patterns" }
+            },
+            {
+                day: 15, dateLabel: "Feb 15", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Binomial Theorem (Part 2: Series & Remainder)", target: "30m binomial coefficient sums (differentiation/integration) & divisibility/remainder PYQs (35 Qs)" },
+                physics: { chapter: "Gravitation (Field, Potential & Satellites)", target: "40m variation of g, shell theorem, escape/orbital velocity & Kepler's laws + 30 PYQs" },
+                mistakeLog: "Log remainder negative-sign adjustments & hollow vs solid sphere gravitational field formulas"
+            },
+            {
+                day: 16, dateLabel: "Feb 16", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Trigonometric Ratios & Identities", target: "30m compound/multiple angles, transformation formulas & conditional identities + 35 PYQs" },
+                physics: { chapter: "Mechanical Properties of Solids (Elasticity)", target: "40m Stress-strain curve, Young's/Bulk/Shear modulus, thermal stress & elastic PE + 30 PYQs" },
+                mistakeLog: "Review tan/cot domain restrictions in trig identities & wire elongation self-weight factor (1/2)"
+            },
+            {
+                day: 17, dateLabel: "Feb 17", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Trigonometric Equations & Inequalities", target: "30m general solutions (sin, cos, tan), extraneous roots & range of a·cosθ + b·sinθ + 35 PYQs" },
+                physics: { chapter: "Fluid Mechanics (Part 1: Hydrostatics & Buoyancy)", target: "40m Pascal's law, manometers, Archimedes' principle & accelerating fluid containers + 28 PYQs" },
+                mistakeLog: "Record principal vs general solution misses & floating-body submerged volume ratios"
+            },
+            {
+                day: 18, dateLabel: "Feb 18", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Straight Lines (Part 1: Forms, Angles & Distance)", target: "30m slope/normal/parametric forms, angle between lines & image/foot of perpendicular + 35 PYQs" },
+                physics: { chapter: "Fluid Mechanics (Part 2: Bernoulli, Viscosity & Surface Tension)", target: "40m Continuity, Bernoulli's equation, Torricelli efflux, Stokes' law & excess pressure + 28 PYQs" },
+                mistakeLog: "Log parametric line sign conventions & soap bubble (4T/R) vs liquid drop (2T/R) slips"
+            },
+            {
+                day: 19, dateLabel: "Feb 19", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Straight Lines (Part 2: Centres & Family of Lines)", target: "30m centroid, orthocentre, circumcentre, incentre, angle bisectors & concurrency + 35 PYQs" },
+                physics: { chapter: "Thermal Properties of Matter (Calorimetry & Heat Transfer)", target: "40m thermal expansion, phase-change calorimetry, conduction rods & Newton's cooling + 30 PYQs" },
+                mistakeLog: "Review acute vs obtuse angle bisector tests & latent heat mixture equilibrium temperatures"
+            },
+            {
+                day: 20, dateLabel: "Feb 20", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Circles (Part 1: Equations, Intercepts & Tangents)", target: "30m standard/general/diameter forms, x/y intercepts & tangent/normal conditions + 35 PYQs" },
+                physics: { chapter: "Kinetic Theory of Gases (KTG)", target: "40m ideal gas laws, v_rms / v_avg / v_mp, degrees of freedom & Cp/Cv mixtures + 30 PYQs" },
+                mistakeLog: "Document tangent condition c² = a²(1+m²) slips & degree-of-freedom vibrational modes"
+            },
+            {
+                day: 21, dateLabel: "Feb 21", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: true,
+                mockTest: { title: "Sunday Mock #3: Coordinate Geometry, Trig & Fluids/Thermal Test", target: "9:00 AM – 12:00 PM • Maths (Binomial Pt 2, Trig, Lines, Circles Pt 1) + Physics (Gravitation, Solids, Fluids, Thermal, KTG)" },
+                errorAnalysis: { title: "Deep Error Analysis & Mistake Notebook Audit", target: "2:00 PM – 4:00 PM • Analyze speed in Coordinate Geometry & Fluid/Thermal numerical accuracy" }
+            },
+            {
+                day: 22, dateLabel: "Feb 22", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Circles (Part 2: Chords, Director Circle & Family)", target: "30m chord of contact, chord with midpoint T=S1, orthogonal circles & radical axis + 35 PYQs" },
+                physics: { chapter: "Thermodynamics (Part 1: First Law & Processes)", target: "40m First Law ΔQ = ΔU + ΔW, isothermal, adiabatic, isobaric & isochoric work + 30 PYQs" },
+                mistakeLog: "Log radical axis validity (equal x²+y² coefficients) & adiabatic PV^γ sign errors"
+            },
+            {
+                day: 23, dateLabel: "Feb 23", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Parabola (Standard Forms, Focal Chord & Tangents)", target: "30m all 4 parabolas, parametric (at², 2at), focal chord t1·t2 = -1 & tangent properties + 35 PYQs" },
+                physics: { chapter: "Thermodynamics (Part 2: Cyclic Processes & Polytropic)", target: "40m P-V / V-T / P-T indicator diagram conversions, efficiency η & molar heat capacity + 28 PYQs" },
+                mistakeLog: "Review focal chord length a(t+1/t)² & cyclic efficiency (W_net / Q_absorbed only)"
+            },
+            {
+                day: 24, dateLabel: "Feb 24", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Ellipse (Geometry, Eccentricity & Tangents)", target: "30m horizontal/vertical ellipse, foci, directrix, auxiliary circle & tangent/normal + 35 PYQs" },
+                physics: { chapter: "Oscillations / SHM (Part 1: Kinematics & Energy)", target: "40m SHM differential equation, phase, v-x / a-x relations & KE/PE graphs + 30 PYQs" },
+                mistakeLog: "Document a > b vs a < b eccentricity swap errors & SHM phase-angle quadrant slips"
+            },
+            {
+                day: 25, dateLabel: "Feb 25", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Hyperbola & Rectangular Hyperbola", target: "30m conjugate hyperbola, asymptotes, rectangular hyperbola xy = c² & tangent results + 35 PYQs" },
+                physics: { chapter: "Oscillations / SHM (Part 2: Spring-Block & Pendulums)", target: "40m series/parallel springs, reduced mass, physical/torsional pendulum & damped SHM + 28 PYQs" },
+                mistakeLog: "Log hyperbola e² = 1 + b²/a² sign confusion & spring-pulley effective k_eq errors"
+            },
+            {
+                day: 26, dateLabel: "Feb 26", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Limits & Derivatives (Part 1: Algebraic & Trig Limits)", target: "30m 0/0 & ∞/∞ forms, standard trig/exponential/log limits & L'Hôpital's rule + 35 PYQs" },
+                physics: { chapter: "Mechanical & Sound Waves (Part 1: Travelling Waves)", target: "40m wave equation y(x,t), particle vs wave velocity, string speed √(T/μ) & intensity + 28 PYQs" },
+                mistakeLog: "Review L'Hôpital misuse on non-indeterminate forms & wave propagation sign (±kx ± ωt)"
+            },
+            {
+                day: 27, dateLabel: "Feb 27", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: false,
+                maths: { chapter: "Limits (1^∞ Form), First-Principle Derivatives & Statistics", target: "30m 1^∞ exponential formula, differentiation rules, mean/variance/SD formulas + 35 PYQs" },
+                physics: { chapter: "Waves (Part 2: Superposition, Organ Pipes & Beats)", target: "40m standing waves on strings, open/closed organ pipes, end correction & beat frequency + 30 PYQs" },
+                mistakeLog: "Log combined variance formula slips & closed-pipe odd-harmonics-only indexing"
+            },
+            {
+                day: 28, dateLabel: "Feb 28", phase: "PHASE1", phaseLabel: "Phase 1 • Pass 1", isSunday: true,
+                mockTest: { title: "Sunday Mock #4: Complete Class 11 Pass-1 Full-Syllabus Mock", target: "9:00 AM – 12:00 PM • Full 3-Hr JEE Main Class 11 Syllabus Test (All Feb Chapters)" },
+                errorAnalysis: { title: "Pass-1 Wrap-Up & Phase-2 Weak-Chapter Diagnosis", target: "2:00 PM – 4:00 PM • Rank all chapters by accuracy/time; finalize Pass-2 priority list for March" }
+            },
+            {
+                day: 29, dateLabel: "Mar 1", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Pass 2: Probability Basics & 3D Geometry Intro", target: "30m classical/conditional probability basics, section formula & direction cosines + 35 PYQs" },
+                physics: { chapter: "Pass 2: Kinematics + NLM + Friction Mixed Drill", target: "35m rapid formula check + 30 multi-concept wedge-pulley-projectile JEE Adv/Main Qs" },
+                mistakeLog: "Log sample-space symmetry errors in probability & constraint-equation acceleration slips"
+            },
+            {
+                day: 30, dateLabel: "Mar 2", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Pass 2: Functions + Quadratics Multi-Concept Drill", target: "30m composite/inverse graphs + range of rational quadratics (35 high-yield PYQs)" },
+                physics: { chapter: "Pass 2: Circular Motion + Work-Energy-Power Drill", target: "35m non-uniform circular motion + spring-block + VCM loop-the-loop (28 mixed problems)" },
+                mistakeLog: "Review denominator-zero holes in rational function range & variable-force work integration"
+            },
+            {
+                day: 31, dateLabel: "Mar 3", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Pass 2: Complex Numbers Geometric Locus Mastery", target: "30m Argand circles, perpendicular bisectors, max/min |z - z0| & nth roots of unity + 35 PYQs" },
+                physics: { chapter: "Pass 2: Centre of Mass + Collisions Mixed Drill", target: "35m variable-mass systems, spring-block COM frame & oblique inelastic collisions (28 Qs)" },
+                mistakeLog: "Log |z - z1| + |z - z2| = k ellipse/segment conditions & COM frame max spring compression"
+            },
+            {
+                day: 32, dateLabel: "Mar 4", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Pass 2: Sequences & Series (High-Weightage PYQ Sprint)", target: "30m mixed AP/GP/AGP + telescopic sums + AM-GM optimization (35 timed 2022–2026 PYQs)" },
+                physics: { chapter: "Pass 2: Rotational Motion + WEP Intersection (Part 1)", target: "35m fixed-axis rotation, hinged rod collisions & angular impulse problems (25 hard problems)" },
+                mistakeLog: "Record telescopic partial-fraction decomposition slips & angular momentum pivot selection"
+            },
+            {
+                day: 33, dateLabel: "Mar 5", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Pass 2: Permutations & Combinations Advanced Patterns", target: "30m rank of word, geometry counting (triangles/diagonals) & distribution problems (35 PYQs)" },
+                physics: { chapter: "Pass 2: Rotational Motion + Rolling + Friction (Part 2)", target: "35m combined translation + rotation, toppling conditions & rolling on curved tracks (25 Qs)" },
+                mistakeLog: "Log identical-object distribution cases & static friction ceiling check in pure rolling"
+            },
+            {
+                day: 34, dateLabel: "Mar 6", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Pass 2: Binomial Theorem Mixed Mastery", target: "30m multinomial expansion, series involving nCr/r & remainder theorems (35 timed PYQs)" },
+                physics: { chapter: "Pass 2: Gravitation + Kepler's Laws & Orbital Transfers", target: "35m elliptical orbit energy/angular momentum, double-star system & satellite launch (28 Qs)" },
+                mistakeLog: "Review middle-term odd/even index cases & elliptical orbit semi-major axis energy formula"
+            },
+            {
+                day: 35, dateLabel: "Mar 7", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: true,
+                mockTest: { title: "Sunday Mock #5: Algebra & Rigid-Body Mechanics Full Test", target: "9:00 AM – 12:00 PM • 3-Hr CBT Mock focusing on Algebra + Rotation/COM/Gravitation intersections" },
+                errorAnalysis: { title: "Deep Error Analysis & Time-Per-Question Audit", target: "2:00 PM – 4:00 PM • Identify questions taking >3.5 mins; practice faster elimination shortcuts" }
+            },
+            {
+                day: 36, dateLabel: "Mar 8", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Pass 2: Trigonometry + Limits Bridge (Class 12 Prep)", target: "30m trig series telescoping + trig limits & inverse-trig domain foundations (35 PYQs)" },
+                physics: { chapter: "Pass 2: Solids + Fluid Mechanics Multi-Concept Drill", target: "35m buoyant oscillations, Venturimeter, capillary rise & terminal velocity (28 problems)" },
+                mistakeLog: "Log small-angle trig approximations (sinθ ≈ θ - θ³/6) & meniscus angle-of-contact slips"
+            },
+            {
+                day: 37, dateLabel: "Mar 9", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Pass 2: Straight Lines + Pair of Lines Concepts", target: "30m locus problems, reflection of light rays, triangle centres & area ratios (35 PYQs)" },
+                physics: { chapter: "Pass 2: Thermal Properties + Calorimetry + Radiation", target: "35m bimetallic strip, apparent liquid expansion, Stefan-Boltzmann & Wien's law (30 PYQs)" },
+                mistakeLog: "Review orthocentre/circumcentre coordinate shortcuts & γ_apparent = γ_real - γ_vessel"
+            },
+            {
+                day: 38, dateLabel: "Mar 10", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Pass 2: Circles + Straight Lines Intersection Drill", target: "30m variable circles touching axes/lines, common tangents & locus of midpoints (35 PYQs)" },
+                physics: { chapter: "Pass 2: KTG + Thermodynamics (Part 1: Gas Mixtures & Cycles)", target: "35m adiabatic mixing of gases, cyclic indicator graphs & polytropic processes (30 PYQs)" },
+                mistakeLog: "Log number of common tangents (0 to 4) distance checks & polytropic molar heat C = Cv + R/(1-n)"
+            },
+            {
+                day: 39, dateLabel: "Mar 11", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Pass 2: Parabola + Quadratics Intersection Drill", target: "30m normals from a point (conormal points), reflection property & chord locus (35 PYQs)" },
+                physics: { chapter: "Pass 2: Thermodynamics + Thermal Expansion Bridge", target: "35m piston-cylinder equilibrium with springs/atmosphere & phase-change cycles (28 Qs)" },
+                mistakeLog: "Review 3-real-normals condition (x > 2a) & piston free-body pressure balance equations"
+            },
+            {
+                day: 40, dateLabel: "Mar 12", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Pass 2: Ellipse + Hyperbola Combined Conics Drill", target: "30m confocal conics (orthogonal intersection), tangent-normal properties & director circles (35 PYQs)" },
+                physics: { chapter: "Pass 2: Oscillations (SHM) + Mechanics Intersection", target: "35m SHM in U-tube liquid, floating cylinder, rotational SHM & two-body reduced mass (28 Qs)" },
+                mistakeLog: "Log confocal ellipse-hyperbola orthogonality & angular SHM restoring torque τ = -Cθ"
+            },
+            {
+                day: 41, dateLabel: "Mar 13", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Pass 2: Limits, Continuity Foundations & Derivatives", target: "30m sandwich theorem, LHL/RHL existence, functional equations & differentiability intro (35 PYQs)" },
+                physics: { chapter: "Pass 2: Waves + SHM Combined Mastery", target: "35m superposition phase difference, resonance tube, sonometer wire & standing wave nodes (30 Qs)" },
+                mistakeLog: "Review [x] LHL vs RHL limit jumps & sonometer tension-frequency proportionalities"
+            },
+            {
+                day: 42, dateLabel: "Mar 14", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: true,
+                mockTest: { title: "Sunday Mock #6: Full Class 11 JEE Main Simulation #2", target: "9:00 AM – 12:00 PM • Complete 3-Hr Class 11 Full-Syllabus Mock (75 Qs: 25M + 25P + 25C/Bonus)" },
+                errorAnalysis: { title: "Deep Error Analysis & Mistake Notebook Audit", target: "2:00 PM – 4:00 PM • Compare accuracy & negative marks vs Mock #4; update error log" }
+            },
+            {
+                day: 43, dateLabel: "Mar 15", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Pass 2: Statistics & Probability Speed Sprint", target: "30m variance under linear transformation (ax+b), wrong-observation correction & Bayes basics (35 PYQs)" },
+                physics: { chapter: "Pass 2: Units, Errors & Experimental Physics Drill", target: "35m Vernier calipers, screw gauge, Searle's apparatus & resonance column experiment PYQs (30 Qs)" },
+                mistakeLog: "Log Var(aX+b) = a²Var(X) scaling slips & zero-error sign rules in Vernier/Screw Gauge"
+            },
+            {
+                day: 44, dateLabel: "Mar 16", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Weak-Chapter Repair #1: Algebra & Inequalities", target: "Re-attempt all bookmarked/mistake-log problems from Quadratics, Complex & Sequences (35 Qs)" },
+                physics: { chapter: "Weak-Chapter Repair #1: Rotational & Rigid Body", target: "Re-attempt all bookmarked/mistake-log problems from MOI, Torque, Rolling & Angular Momentum (28 Qs)" },
+                mistakeLog: "Verify 100% independent solution of top 15 past Algebra & Rotation errors"
+            },
+            {
+                day: 45, dateLabel: "Mar 17", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Weak-Chapter Repair #2: P&C & Binomial Theorem", target: "Re-attempt all bookmarked/mistake-log problems from P&C, Multinomial & Binomial Series (35 Qs)" },
+                physics: { chapter: "Weak-Chapter Repair #2: Fluids & Surface Tension", target: "Re-attempt all bookmarked/mistake-log problems from Bernoulli, Viscosity & Capillarity (28 Qs)" },
+                mistakeLog: "Consolidate P&C overcounting traps & fluid efflux/capillary height formulas"
+            },
+            {
+                day: 46, dateLabel: "Mar 18", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Weak-Chapter Repair #3: Coordinate Geometry (Conics)", target: "Re-attempt all bookmarked/mistake-log problems from Circles, Parabola, Ellipse & Hyperbola (35 Qs)" },
+                physics: { chapter: "Weak-Chapter Repair #3: Thermodynamics & KTG", target: "Re-attempt all bookmarked/mistake-log problems from Indicator Cycles, Adiabatic & Calorimetry (28 Qs)" },
+                mistakeLog: "Review Conics parametric tangent-normal table & Thermodynamics sign conventions"
+            },
+            {
+                day: 47, dateLabel: "Mar 19", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "High-Yield JEE Main 2025–2026 Maths Mixed Set #1", target: "30m speed-solving drills + 35 recent integer-type & single-choice PYQs across Algebra" },
+                physics: { chapter: "High-Yield JEE Main 2025–2026 Physics Mixed Set #1", target: "35m rapid concept check + 30 recent integer-type & assertion-reason PYQs across Mechanics" },
+                mistakeLog: "Log numerical integer-value rounding & assertion-reason causal logic traps"
+            },
+            {
+                day: 48, dateLabel: "Mar 20", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "High-Yield JEE Main 2025–2026 Maths Mixed Set #2", target: "30m formula recall + 35 recent PYQs across Coordinate Geometry, Trigonometry & Limits" },
+                physics: { chapter: "High-Yield JEE Main 2025–2026 Physics Mixed Set #2", target: "35m formula recall + 30 recent PYQs across Gravitation, Fluids, Thermal, SHM & Waves" },
+                mistakeLog: "Update final rapid-revision formula cards for high-frequency JEE Main patterns"
+            },
+            {
+                day: 49, dateLabel: "Mar 21", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: true,
+                mockTest: { title: "Sunday Mock #7: Full Class 11 JEE Main Simulation #3", target: "9:00 AM – 12:00 PM • 3-Hr Strict Timed Full Class 11 Syllabus Mock Test" },
+                errorAnalysis: { title: "Deep Error Analysis & Question-Selection Strategy", target: "2:00 PM – 4:00 PM • Audit Round-1 vs Round-2 paper attempt order & eliminate negative marks" }
+            },
+            {
+                day: 50, dateLabel: "Mar 22", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "JEE Advanced Level Multi-Concept Drill #1 (Algebra)", target: "Solve 22 multi-concept JEE Advanced problems blending Quadratics, Complex, Sequences & P&C" },
+                physics: { chapter: "JEE Advanced Level Multi-Concept Drill #1 (Mechanics)", target: "Solve 20 multi-concept JEE Advanced problems blending COM, Rotation, WEP & Friction" },
+                mistakeLog: "Deconstruct multi-step problem entry points & record clever conservation-law shortcuts"
+            },
+            {
+                day: 51, dateLabel: "Mar 23", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "JEE Advanced Level Multi-Concept Drill #2 (Conics & Limits)", target: "Solve 22 multi-concept JEE Advanced problems blending Tangents/Normals, Locus & Limits" },
+                physics: { chapter: "JEE Advanced Level Multi-Concept Drill #2 (Thermal & Waves)", target: "Solve 20 multi-concept JEE Advanced problems blending Thermo Cycles, Fluids, SHM & Waves" },
+                mistakeLog: "Review geometric properties of conics & coupled oscillation/thermodynamic constraints"
+            },
+            {
+                day: 52, dateLabel: "Mar 24", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Mistake Notebook Full Re-Solve: Maths Edition", target: "Re-solve the toughest 40 logged Maths mistakes from Feb & March without looking at notes" },
+                physics: { chapter: "Mistake Notebook Full Re-Solve: Physics Edition", target: "Re-solve the toughest 35 logged Physics mistakes from Feb & March without looking at notes" },
+                mistakeLog: "Cross off mastered mistake entries; highlight remaining 10–15 critical watch-outs"
+            },
+            {
+                day: 53, dateLabel: "Mar 25", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Rapid Formula & Short-Notes Sweep: Complete Algebra", target: "Blank-page formula derivation sweep: Basic Maths, Functions, Quadratics, Complex, Seq, P&C, Binomial (30 Qs)" },
+                physics: { chapter: "Rapid Formula & Short-Notes Sweep: Complete Mechanics", target: "Blank-page formula derivation sweep: Units, Kinematics, NLM, Circular, WEP, COM, Rotation, Gravitation (25 Qs)" },
+                mistakeLog: "Final verification of all Algebra & Mechanics boundary conditions"
+            },
+            {
+                day: 54, dateLabel: "Mar 26", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Rapid Formula & Short-Notes Sweep: Trig, Conics & Calculus", target: "Blank-page formula derivation sweep: Trig, Lines, Circles, Parabola, Ellipse, Hyperbola, Limits, Stats (30 Qs)" },
+                physics: { chapter: "Rapid Formula & Short-Notes Sweep: Bulk Matter, Thermal & Waves", target: "Blank-page formula derivation sweep: Solids, Fluids, Thermal, KTG, Thermodynamics, SHM, Waves (25 Qs)" },
+                mistakeLog: "Final verification of all Coordinate Geometry & Thermal/Waves formulas"
+            },
+            {
+                day: 55, dateLabel: "Mar 27", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: false,
+                maths: { chapter: "Class 11 JEE Maths Final Audit & Short-Notes Binder", target: "Final review of Mistake Notebook highlights + organize Class 11 short-notes binder (30 mixed PYQs)" },
+                physics: { chapter: "Class 11 JEE Physics Final Audit & Short-Notes Binder", target: "Final review of Mistake Notebook highlights + organize Class 11 short-notes binder (25 mixed PYQs)" },
+                mistakeLog: "Pre-finale speed & accuracy check on top 20 high-weightage Class 11 traps"
+            },
+            {
+                day: 56, dateLabel: "Mar 28", phase: "PHASE2", phaseLabel: "Phase 2 • Pass 2", isSunday: true,
+                mockTest: { title: "Sunday Mock #8: Grand Finale Class 11 JEE Full Mock", target: "9:00 AM – 12:00 PM • Final 3-Hr Grand Full-Syllabus Class 11 JEE Mock Test" },
+                errorAnalysis: { title: "Final Mock Post-Mortem & Accuracy Benchmark", target: "2:00 PM – 4:00 PM • Complete error analysis & compare score progression from Mock #1 to Mock #8" }
+            }
+        ];
+
+        const STORAGE_KEY = 'jee_class11_56day_tracker_v1';
+        const THEME_KEY = 'jee_class11_56day_theme';
+
+        let completedBlocks = {};
+        let currentPhaseFilter = 'ALL';
+        let currentFocusFilter = 'ALL';
+        let currentStatusFilter = 'ALL';
+        let currentSearchQuery = '';
+        let toastTimeout = null;
+
+        const daysContainer = document.getElementById('daysContainer');
+        const emptyState = document.getElementById('emptyState');
+        const overallPctText = document.getElementById('overallPctText');
+        const tasksCountText = document.getElementById('tasksCountText');
+        const daysCompletedText = document.getElementById('daysCompletedText');
+        const daysRemainingText = document.getElementById('daysRemainingText');
+        const overallBar = document.getElementById('overallBar');
+        const hoursLoggedText = document.getElementById('hoursLoggedText');
+        const hoursBar = document.getElementById('hoursBar');
+        const mocksDoneText = document.getElementById('mocksDoneText');
+        const mathPctText = document.getElementById('mathPctText');
+        const mathBar = document.getElementById('mathBar');
+        const mathTasksText = document.getElementById('mathTasksText');
+        const physPctText = document.getElementById('physPctText');
+        const physBar = document.getElementById('physBar');
+        const physTasksText = document.getElementById('physTasksText');
+        const showingCountText = document.getElementById('showingCountText');
+        const quickResetFilterBtn = document.getElementById('quickResetFilterBtn');
+        const statusFilter = document.getElementById('statusFilter');
+        const searchInput = document.getElementById('searchInput');
+        const saveToast = document.getElementById('saveToast');
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem(THEME_KEY);
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        }
+
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    completedBlocks = JSON.parse(raw) || {};
+                }
+            } catch (err) {
+                console.error('Failed to load JEE progress:', err);
+                completedBlocks = {};
+            }
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(completedBlocks));
+                showSaveToast();
+            } catch (err) {
+                console.error('Failed to save JEE progress:', err);
+            }
+        }
+
+        function showSaveToast() {
+            saveToast.classList.remove('opacity-0');
+            saveToast.classList.add('opacity-100');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                saveToast.classList.remove('opacity-100');
+                saveToast.classList.add('opacity-0');
+            }, 1500);
+        }
+
+        function isDayCompleted(item) {
+            if (item.isSunday) {
+                return !!completedBlocks[`d${item.day}-mock`] && !!completedBlocks[`d${item.day}-ana`];
+            }
+            return (
+                !!completedBlocks[`d${item.day}-math`] &&
+                !!completedBlocks[`d${item.day}-phys`] &&
+                !!completedBlocks[`d${item.day}-log`]
+            );
+        }
+
+        function updateDashboard() {
+            let totalBlocks = 0;
+            let doneBlocks = 0;
+            let mathTotal = 0, mathDone = 0;
+            let physTotal = 0, physDone = 0;
+            let mocksTotal = 0, mocksDone = 0;
+            let completedDaysCount = 0;
+            let hoursLogged = 0;
+            const totalTargetHours = 376.0;
+
+            jeeScheduleData.forEach(item => {
+                if (item.isSunday) {
+                    totalBlocks++;
+                    mocksTotal++;
+                    if (completedBlocks[`d${item.day}-mock`]) {
+                        doneBlocks++;
+                        mocksDone++;
+                        hoursLogged += 3.0;
+                    }
+                    totalBlocks++;
+                    if (completedBlocks[`d${item.day}-ana`]) {
+                        doneBlocks++;
+                        hoursLogged += 2.0;
+                    }
+                } else {
+                    totalBlocks++;
+                    mathTotal++;
+                    if (completedBlocks[`d${item.day}-math`]) {
+                        doneBlocks++;
+                        mathDone++;
+                        hoursLogged += 3.0;
+                    }
+                    totalBlocks++;
+                    physTotal++;
+                    if (completedBlocks[`d${item.day}-phys`]) {
+                        doneBlocks++;
+                        physDone++;
+                        hoursLogged += 3.0;
+                    }
+                    totalBlocks++;
+                    if (completedBlocks[`d${item.day}-log`]) {
+                        doneBlocks++;
+                        hoursLogged += 1.0;
+                    }
+                }
+
+                if (isDayCompleted(item)) {
+                    completedDaysCount++;
+                }
+            });
+
+            const overallPct = totalBlocks ? Math.round((doneBlocks / totalBlocks) * 100) : 0;
+            const hoursPct = Math.min(100, Math.round((hoursLogged / totalTargetHours) * 100));
+            const mathPct = mathTotal ? Math.round((mathDone / mathTotal) * 100) : 0;
+            const physPct = physTotal ? Math.round((physDone / physTotal) * 100) : 0;
+
+            overallPctText.textContent = `${overallPct}%`;
+            tasksCountText.textContent = `${doneBlocks} / ${totalBlocks} blocks`;
+            daysCompletedText.textContent = completedDaysCount;
+            daysRemainingText.textContent = `${56 - completedDaysCount} days remaining (Feb 1 – Mar 28)`;
+            overallBar.style.width = `${overallPct}%`;
+
+            hoursLoggedText.textContent = hoursLogged.toFixed(1);
+            hoursBar.style.width = `${hoursPct}%`;
+            mocksDoneText.textContent = mocksDone;
+
+            mathPctText.textContent = `${mathPct}%`;
+            mathBar.style.width = `${mathPct}%`;
+            mathTasksText.textContent = `${mathDone} / ${mathTotal} blocks • Pass 1 & Pass 2`;
+
+            physPctText.textContent = `${physPct}%`;
+            physBar.style.width = `${physPct}%`;
+            physTasksText.textContent = `${physDone} / ${physTotal} blocks • Pass 1 & Pass 2`;
+        }
+
+        function renderSchedule() {
+            const query = currentSearchQuery.trim().toLowerCase();
+
+            const filtered = jeeScheduleData.filter(item => {
+                if (currentPhaseFilter !== 'ALL' && item.phase !== currentPhaseFilter) {
+                    return false;
+                }
+                if (currentFocusFilter === 'STUDY' && item.isSunday) return false;
+                if (currentFocusFilter === 'SUNDAY' && !item.isSunday) return false;
+
+                const done = isDayCompleted(item);
+                if (currentStatusFilter === 'COMPLETED' && !done) return false;
+                if (currentStatusFilter === 'PENDING' && done) return false;
+
+                if (query) {
+                    const textBlob = item.isSunday
+                        ? `day ${item.day} ${item.dateLabel} sunday mock test ${item.mockTest.title} ${item.mockTest.target} ${item.errorAnalysis.title} ${item.errorAnalysis.target}`
+                        : `day ${item.day} ${item.dateLabel} ${item.phaseLabel} maths ${item.maths.chapter} ${item.maths.target} physics ${item.physics.chapter} ${item.physics.target} ${item.mistakeLog}`;
+
+                    if (!textBlob.toLowerCase().includes(query)) return false;
+                }
+
+                return true;
+            });
+
+            const hasActiveFilter = currentPhaseFilter !== 'ALL' || currentFocusFilter !== 'ALL' || currentStatusFilter !== 'ALL' || query.length > 0;
+            quickResetFilterBtn.classList.toggle('hidden', !hasActiveFilter);
+
+            showingCountText.textContent = filtered.length === 56
+                ? 'Showing all 56 days (Feb 1 – Mar 28)'
+                : `Showing ${filtered.length} of 56 days`;
+
+            if (filtered.length === 0) {
+                daysContainer.innerHTML = '';
+                daysContainer.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            daysContainer.classList.remove('hidden');
+
+            daysContainer.innerHTML = filtered.map(item => {
+                const dayDone = isDayCompleted(item);
+
+                if (item.isSunday) {
+                    const mockId = `d${item.day}-mock`;
+                    const anaId = `d${item.day}-ana`;
+                    const mockChecked = !!completedBlocks[mockId];
+                    const anaChecked = !!completedBlocks[anaId];
+
+                    return `
+                    <article id="day-card-${item.day}" class="rounded-2xl border transition-all duration-200 flex flex-col justify-between shadow-sm ${
+                        dayDone
+                            ? 'bg-emerald-50/35 dark:bg-emerald-950/20 border-emerald-300/80 dark:border-emerald-800/60'
+                            : 'bg-gradient-to-b from-amber-50/50 to-white dark:from-amber-950/20 dark:to-slate-900 border-amber-300/80 dark:border-amber-800/60 hover:border-amber-400 dark:hover:border-amber-600'
+                    }">
+                        <div>
+                            <div class="px-4 py-3 border-b border-amber-200/70 dark:border-amber-800/40 flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${
+                                        dayDone
+                                            ? 'bg-emerald-600 text-white'
+                                            : 'bg-amber-600 text-white'
+                                    }">
+                                        Day ${item.day} • ${item.dateLabel}
+                                    </span>
+                                    <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200">
+                                        ★ Sunday Mock Day
+                                    </span>
+                                </div>
+                                <button
+                                    type="button"
+                                    data-toggle-day="${item.day}"
+                                    class="text-[11px] font-semibold px-2.5 py-1 rounded-lg transition shrink-0 ${
+                                        dayDone
+                                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300'
+                                            : 'bg-amber-100/80 text-amber-800 hover:bg-amber-200/80 dark:bg-amber-900/40 dark:text-amber-200 dark:hover:bg-amber-900/70'
+                                    }"
+                                >
+                                    ${dayDone ? '✓ Day Complete' : 'Mark Day Complete'}
+                                </button>
+                            </div>
+
+                            <div class="p-4 space-y-3">
+                                <label for="${mockId}" class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
+                                    mockChecked
+                                        ? 'bg-slate-50/80 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800'
+                                        : 'bg-amber-50/60 dark:bg-amber-950/30 border-amber-200/80 dark:border-amber-800/50 hover:border-amber-400'
+                                }">
+                                    <input
+                                        id="${mockId}"
+                                        type="checkbox"
+                                        data-block-id="${mockId}"
+                                        ${mockChecked ? 'checked' : ''}
+                                        class="checkbox-pop mt-0.5 w-4 h-4 rounded text-amber-600 border-slate-300 dark:border-slate-600 focus:ring-amber-500 cursor-pointer"
+                                    >
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/70 dark:text-amber-200">
+                                                3-Hr Mock Test • 3.0 hrs
+                                            </span>
+                                            <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">9:00 AM–12:00 PM</span>
+                                        </div>
+                                        <p class="text-xs font-bold leading-snug ${mockChecked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-slate-100'}">
+                                            ${item.mockTest.title}
+                                        </p>
+                                        <p class="text-[11px] mt-1 leading-relaxed ${mockChecked ? 'text-slate-400 dark:text-slate-600' : 'text-slate-600 dark:text-slate-300'}">
+                                            ${item.mockTest.target}
+                                        </p>
+                                    </div>
+                                </label>
+
+                                <label for="${anaId}" class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
+                                    anaChecked
+                                        ? 'bg-slate-50/80 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800'
+                                        : 'bg-purple-50/50 dark:bg-purple-950/25 border-purple-200/80 dark:border-purple-800/50 hover:border-purple-400'
+                                }">
+                                    <input
+                                        id="${anaId}"
+                                        type="checkbox"
+                                        data-block-id="${anaId}"
+                                        ${anaChecked ? 'checked' : ''}
+                                        class="checkbox-pop mt-0.5 w-4 h-4 rounded text-purple-600 border-slate-300 dark:border-slate-600 focus:ring-purple-500 cursor-pointer"
+                                    >
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/70 dark:text-purple-200">
+                                                Error Analysis • 2.0 hrs
+                                            </span>
+                                            <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">2:00 PM–4:00 PM</span>
+                                        </div>
+                                        <p class="text-xs font-bold leading-snug ${anaChecked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-slate-100'}">
+                                            ${item.errorAnalysis.title}
+                                        </p>
+                                        <p class="text-[11px] mt-1 leading-relaxed ${anaChecked ? 'text-slate-400 dark:text-slate-600' : 'text-slate-600 dark:text-slate-300'}">
+                                            ${item.errorAnalysis.target}
+                                        </p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="px-4 py-2.5 bg-amber-50/40 dark:bg-slate-900/60 border-t border-amber-100 dark:border-slate-800/80 rounded-b-2xl flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                            <span>Evening Slot (5:00 PM onwards): Free Recovery</span>
+                            <span class="font-semibold text-amber-700 dark:text-amber-400">5.0 Hrs Total</span>
+                        </div>
+                    </article>
+                    `;
+                }
+
+                const mathId = `d${item.day}-math`;
+                const physId = `d${item.day}-phys`;
+                const logId = `d${item.day}-log`;
+
+                const mathChecked = !!completedBlocks[mathId];
+                const physChecked = !!completedBlocks[physId];
+                const logChecked = !!completedBlocks[logId];
+
+                const phasePillClass = item.phase === 'PHASE1'
+                    ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
+                    : 'bg-cyan-50 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300';
+
+                return `
+                <article id="day-card-${item.day}" class="rounded-2xl border transition-all duration-200 flex flex-col justify-between shadow-sm ${
+                    dayDone
+                        ? 'bg-emerald-50/30 dark:bg-emerald-950/15 border-emerald-300/80 dark:border-emerald-800/60'
+                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'
+                }">
+                    <div>
+                        <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${
+                                    dayDone
+                                        ? 'bg-emerald-600 text-white'
+                                        : 'bg-slate-900 text-white dark:bg-slate-800 dark:text-slate-100'
+                                }">
+                                    Day ${item.day} • ${item.dateLabel}
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${phasePillClass}">
+                                    ${item.phaseLabel}
+                                </span>
+                            </div>
+                            <button
+                                type="button"
+                                data-toggle-day="${item.day}"
+                                class="text-[11px] font-semibold px-2.5 py-1 rounded-lg transition shrink-0 ${
+                                    dayDone
+                                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300'
+                                        : 'bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300'
+                                }"
+                            >
+                                ${dayDone ? '✓ Day Complete' : 'Mark Day Complete'}
+                            </button>
+                        </div>
+
+                        <div class="p-4 space-y-2.5">
+                            <label for="${mathId}" class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
+                                mathChecked
+                                    ? 'bg-slate-50/80 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800'
+                                    : 'bg-indigo-50/40 dark:bg-indigo-950/20 border-indigo-100 dark:border-indigo-900/40 hover:border-indigo-300 dark:hover:border-indigo-700'
+                            }">
+                                <input
+                                    id="${mathId}"
+                                    type="checkbox"
+                                    data-block-id="${mathId}"
+                                    ${mathChecked ? 'checked' : ''}
+                                    class="checkbox-pop mt-0.5 w-4 h-4 rounded text-indigo-600 border-slate-300 dark:border-slate-600 focus:ring-indigo-500 cursor-pointer"
+                                >
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100/80 text-indigo-800 dark:bg-indigo-950/80 dark:text-indigo-300">
+                                            JEE Maths • 3.0 hrs
+                                        </span>
+                                        <span class="text-[10px] font-medium text-slate-400">7:15–10:15 AM</span>
+                                    </div>
+                                    <p class="text-xs font-bold leading-snug ${mathChecked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-slate-100'}">
+                                        ${item.maths.chapter}
+                                    </p>
+                                    <p class="text-[11px] mt-1 leading-relaxed ${mathChecked ? 'text-slate-400 dark:text-slate-600' : 'text-slate-600 dark:text-slate-400'}">
+                                        ${item.maths.target}
+                                    </p>
+                                </div>
+                            </label>
+
+                            <label for="${physId}" class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
+                                physChecked
+                                    ? 'bg-slate-50/80 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800'
+                                    : 'bg-cyan-50/40 dark:bg-cyan-950/20 border-cyan-100 dark:border-cyan-900/40 hover:border-cyan-300 dark:hover:border-cyan-700'
+                            }">
+                                <input
+                                    id="${physId}"
+                                    type="checkbox"
+                                    data-block-id="${physId}"
+                                    ${physChecked ? 'checked' : ''}
+                                    class="checkbox-pop mt-0.5 w-4 h-4 rounded text-cyan-600 border-slate-300 dark:border-slate-600 focus:ring-cyan-500 cursor-pointer"
+                                >
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-100/80 text-cyan-800 dark:bg-cyan-950/80 dark:text-cyan-300">
+                                            JEE Physics • 3.0 hrs
+                                        </span>
+                                        <span class="text-[10px] font-medium text-slate-400">11:15 AM–2:15 PM</span>
+                                    </div>
+                                    <p class="text-xs font-bold leading-snug ${physChecked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-slate-100'}">
+                                        ${item.physics.chapter}
+                                    </p>
+                                    <p class="text-[11px] mt-1 leading-relaxed ${physChecked ? 'text-slate-400 dark:text-slate-600' : 'text-slate-600 dark:text-slate-400'}">
+                                        ${item.physics.target}
+                                    </p>
+                                </div>
+                            </label>
+
+                            <label for="${logId}" class="flex items-start gap-3 p-2.5 rounded-xl border cursor-pointer transition ${
+                                logChecked
+                                    ? 'bg-slate-50/80 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800'
+                                    : 'bg-rose-50/35 dark:bg-rose-950/15 border-rose-100 dark:border-rose-900/40 hover:border-rose-300 dark:hover:border-rose-700'
+                            }">
+                                <input
+                                    id="${logId}"
+                                    type="checkbox"
+                                    data-block-id="${logId}"
+                                    ${logChecked ? 'checked' : ''}
+                                    class="checkbox-pop mt-0.5 w-4 h-4 rounded text-rose-600 border-slate-300 dark:border-slate-600 focus:ring-rose-500 cursor-pointer"
+                                >
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex flex-wrap items-center justify-between gap-1">
+                                        <span class="text-[10px] font-bold text-rose-700 dark:text-rose-300">
+                                            Mistake Log &amp; Active Recall • 1.0 hr
+                                        </span>
+                                        <span class="text-[10px] font-medium text-slate-400">6:30–7:30 PM</span>
+                                    </div>
+                                    <p class="text-[11px] mt-0.5 leading-snug ${logChecked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-600 dark:text-slate-300'}">
+                                        ${item.mistakeLog}
+                                    </p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        daysContainer.addEventListener('change', (e) => {
+            const blockId = e.target.getAttribute('data-block-id');
+            if (!blockId) return;
+
+            if (e.target.checked) {
+                completedBlocks[blockId] = true;
+            } else {
+                delete completedBlocks[blockId];
+            }
+
+            saveProgress();
+            updateDashboard();
+            renderSchedule();
+        });
+
+        daysContainer.addEventListener('click', (e) => {
+            const toggleBtn = e.target.closest('[data-toggle-day]');
+            if (!toggleBtn) return;
+
+            const dayNum = parseInt(toggleBtn.getAttribute('data-toggle-day'), 10);
+            const item = jeeScheduleData.find(d => d.day === dayNum);
+            if (!item) return;
+
+            const targetState = !isDayCompleted(item);
+
+            if (item.isSunday) {
+                if (targetState) {
+                    completedBlocks[`d${dayNum}-mock`] = true;
+                    completedBlocks[`d${dayNum}-ana`] = true;
+                } else {
+                    delete completedBlocks[`d${dayNum}-mock`];
+                    delete completedBlocks[`d${dayNum}-ana`];
+                }
+            } else {
+                if (targetState) {
+                    completedBlocks[`d${dayNum}-math`] = true;
+                    completedBlocks[`d${dayNum}-phys`] = true;
+                    completedBlocks[`d${dayNum}-log`] = true;
+                } else {
+                    delete completedBlocks[`d${dayNum}-math`];
+                    delete completedBlocks[`d${dayNum}-phys`];
+                    delete completedBlocks[`d${dayNum}-log`];
+                }
+            }
+
+            saveProgress();
+            updateDashboard();
+            renderSchedule();
+        });
+
+        document.querySelectorAll('.phase-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentPhaseFilter = btn.getAttribute('data-filter-phase');
+                document.querySelectorAll('.phase-btn').forEach(b => {
+                    b.className = 'phase-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition';
+                });
+                btn.className = 'phase-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition';
+                renderSchedule();
+            });
+        });
+
+        document.querySelectorAll('.focus-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentFocusFilter = btn.getAttribute('data-filter-focus');
+                document.querySelectorAll('.focus-btn').forEach(b => {
+                    b.className = 'focus-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition';
+                });
+                btn.className = 'focus-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-600 text-white transition';
+                renderSchedule();
+            });
+        });
+
+        statusFilter.addEventListener('change', (e) => {
+            currentStatusFilter = e.target.value;
+            renderSchedule();
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            currentSearchQuery = e.target.value;
+            renderSchedule();
+        });
+
+        function resetAllFilters() {
+            currentPhaseFilter = 'ALL';
+            currentFocusFilter = 'ALL';
+            currentStatusFilter = 'ALL';
+            currentSearchQuery = '';
+            statusFilter.value = 'ALL';
+            searchInput.value = '';
+
+            document.querySelectorAll('.phase-btn').forEach(b => {
+                const isAll = b.getAttribute('data-filter-phase') === 'ALL';
+                b.className = isAll
+                    ? 'phase-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition'
+                    : 'phase-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition';
+            });
+
+            document.querySelectorAll('.focus-btn').forEach(b => {
+                const isAll = b.getAttribute('data-filter-focus') === 'ALL';
+                b.className = isAll
+                    ? 'focus-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-600 text-white transition'
+                    : 'focus-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition';
+            });
+
+            renderSchedule();
+        }
+
+        document.getElementById('clearFiltersBtn').addEventListener('click', resetAllFilters);
+        document.getElementById('quickResetFilterBtn').addEventListener('click', resetAllFilters);
+
+        document.getElementById('jumpNextPendingBtn').addEventListener('click', () => {
+            const nextPending = jeeScheduleData.find(item => !isDayCompleted(item));
+            if (!nextPending) return;
+
+            resetAllFilters();
+            const card = document.getElementById(`day-card-${nextPending.day}`);
+            if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                card.classList.add('ring-2', 'ring-indigo-500');
+                setTimeout(() => card.classList.remove('ring-2', 'ring-indigo-500'), 1800);
+            }
+        });
+
+        const rulesModal = document.getElementById('rulesModal');
+        const resetModal = document.getElementById('resetModal');
+
+        document.getElementById('openRulesBtn').addEventListener('click', () => {
+            rulesModal.classList.remove('hidden');
+            rulesModal.classList.add('flex');
+        });
+        const closeRules = () => {
+            rulesModal.classList.add('hidden');
+            rulesModal.classList.remove('flex');
+        };
+        document.getElementById('closeRulesBtn').addEventListener('click', closeRules);
+        document.getElementById('closeRulesFooterBtn').addEventListener('click', closeRules);
+        rulesModal.addEventListener('click', (e) => {
+            if (e.target === rulesModal) closeRules();
+        });
+
+        document.getElementById('openResetModalBtn').addEventListener('click', () => {
+            resetModal.classList.remove('hidden');
+            resetModal.classList.add('flex');
+        });
+        const closeReset = () => {
+            resetModal.classList.add('hidden');
+            resetModal.classList.remove('flex');
+        };
+        document.getElementById('cancelResetBtn').addEventListener('click', closeReset);
+        resetModal.addEventListener('click', (e) => {
+            if (e.target === resetModal) closeReset();
+        });
+        document.getElementById('confirmResetBtn').addEventListener('click', () => {
+            completedBlocks = {};
+            saveProgress();
+            updateDashboard();
+            renderSchedule();
+            closeReset();
+        });
+
+        document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+
+        initTheme();
+        loadProgress();
+        updateDashboard();
+        renderSchedule();
+    </script>
+    <script>
+        if('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js');
+    }
+    </script>
+</body>
+</html>
