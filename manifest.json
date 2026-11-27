@@ -1,8 +1,17 @@
 {
   "name": "JEE Class 11 Revision Tracker",
   "short_name": "JEE Tracker",
-  "start_url": "./index.html",
+  "start_url": "./jeetracker.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#020617",
-  "theme_color": "#4f46e5"
+  "theme_color": "#020617",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230f172a'/%3E%3Ctext x='50%25' y='55%25' font-size='220' font-weight='bold' text-anchor='middle' dominant-baseline='middle' fill='%2338bdf8' font-family='sans-serif'%3EJT%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
